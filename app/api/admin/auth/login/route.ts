@@ -18,6 +18,7 @@ const COOKIE_NAME = "skyhub_admin_refresh";
 const ALLOWED_ORIGINS = new Set<string>([
   "https://skyhubacademy.com",
   "https://www.skyhubacademy.com",
+  "https://skyhub-website-frontend.vercel.app",
 ]);
 
 if (process.env.NODE_ENV !== "production") {
@@ -32,7 +33,6 @@ type LoginResponse = {
 
 export async function POST(request: NextRequest) {
   try {
-    // Allow requests only from trusted website origins.
     const origin = request.headers.get("origin");
 
     if (origin && !ALLOWED_ORIGINS.has(origin)) {
@@ -73,7 +73,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Forward login credentials to NestJS.
     const backendResponse = await fetch(
       `${BACKEND_URL}/auth/login`,
       {
@@ -118,7 +117,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Read the HTTP-only refresh cookie from NestJS.
     const setCookieHeaders =
       backendResponse.headers.getSetCookie();
 
@@ -138,8 +136,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Create a separate HTTP-only cookie
-    // on the Next.js website.
     const response = NextResponse.json({
       accessToken: data.accessToken,
     });

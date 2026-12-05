@@ -18,6 +18,8 @@ const COOKIE_NAME = "skyhub_admin_refresh";
 const ALLOWED_ORIGINS = new Set<string>([
   "https://skyhubacademy.com",
   "https://www.skyhubacademy.com",
+    "https://skyhub-website-frontend.vercel.app",
+
 ]);
 
 if (process.env.NODE_ENV !== "production") {
