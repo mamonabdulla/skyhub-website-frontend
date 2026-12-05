@@ -1,0 +1,793 @@
+/* SKYHUB ADMIN LOGIN — scoped, responsive layout */
+.page,
+.page * {
+  box-sizing: border-box;
+}
+
+.page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(16px, 3vw, 40px);
+  background: #f3f7fc;
+  font-family: "Barlow", "Hind Siliguri", sans-serif;
+}
+
+.container {
+  width: min(1080px, 100%);
+  min-width: 0;
+  min-height: 640px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  background: #fff;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 20px 70px rgba(14, 48, 91, 0.09);
+}
+
+/* BRAND PANEL */
+.brandPanel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 44px;
+  min-width: 0;
+  padding: clamp(30px, 3.6vw, 42px);
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 90% 15%, rgba(76, 164, 255, .25), transparent 40%),
+    linear-gradient(145deg, #071d3d, #0b3977);
+  color: #fff;
+}
+
+.brandPanel::after {
+  content: "";
+  position: absolute;
+  width: 380px;
+  height: 380px;
+  right: -180px;
+  bottom: -165px;
+  border: 1px solid rgba(255, 255, 255, .15);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.brand {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.logo {
+  display: block;
+  width: 156px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.brandContent {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 390px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding: 9px 13px;
+  border: 1px solid rgba(255, 255, 255, .23);
+  border-radius: 30px;
+  color: #b9d9ff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  line-height: 1.4;
+}
+
+.brandContent h1 {
+  margin: 25px 0 18px;
+  color: #fff;
+  font-family: "Barlow", sans-serif;
+  font-size: clamp(33px, 3.2vw, 48px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -1.3px;
+  overflow-wrap: break-word;
+}
+
+.brandContent h1 span {
+  color: #69b7ff;
+  font-weight: 800;
+}
+
+.brandContent p {
+  max-width: 365px;
+  margin: 0;
+  color: #c7d9f0;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.brandFeatures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.brandFeatures span {
+  padding: 9px 12px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, .09);
+  color: #e1edff;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.brandFooter {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  color: #a9c2e1;
+  font-size: 11px;
+}
+
+/* FORM PANEL */
+.loginPanel {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 54px clamp(30px, 4vw, 54px);
+}
+
+.formWrapper {
+  width: 100%;
+  max-width: 370px;
+  min-width: 0;
+  margin-inline: auto;
+}
+
+.mobileBrand {
+  display: none;
+}
+
+.welcomeBadge {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  margin-bottom: 20px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: #eaf3ff;
+  color: #1768cc;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .7px;
+  line-height: 1.4;
+}
+
+.formWrapper h2 {
+  margin: 0;
+  color: #112745;
+  font-family: "Barlow", sans-serif;
+  font-size: clamp(29px, 3vw, 35px);
+  font-weight: 800;
+  letter-spacing: -.8px;
+  line-height: 1.2;
+}
+
+.subtitle {
+  margin: 10px 0 30px;
+  color: #78879a;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 21px;
+  width: 100%;
+  min-width: 0;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  width: 100%;
+  min-width: 0;
+}
+
+.field label {
+  color: #243a55;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.field input {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  height: 49px;
+  margin: 0;
+  padding: 0 15px;
+  border: 1px solid #dce5f0;
+  border-radius: 9px;
+  outline: none;
+  background: #fff;
+  color: #112745;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: normal;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.field input::placeholder {
+  color: #a2afbf;
+}
+
+.field input:focus {
+  border-color: #2479db;
+  box-shadow: 0 0 0 3px rgba(36, 121, 219, .1);
+}
+
+.passwordLabel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.passwordWrapper {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.passwordWrapper input {
+  width: 100%;
+  padding-right: 76px;
+}
+
+.togglePassword {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 46px;
+  min-height: 32px;
+  padding: 0 5px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #1768cc;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.togglePassword:focus-visible,
+.submitButton:focus-visible,
+.backLink:focus-visible {
+  outline: 2px solid #1768cc;
+  outline-offset: 3px;
+}
+
+.submitButton {
+  width: 100%;
+  min-height: 51px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 4px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #155fc9, #168de0);
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.submitButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(21, 95, 201, .22);
+}
+
+.submitButton span {
+  font-size: 19px;
+  line-height: 1;
+}
+
+.message {
+  margin: 0;
+  padding: 12px;
+  border-radius: 8px;
+  background: #fff8e9;
+  color: #8a6113;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.bottomSection {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid #edf0f5;
+}
+
+.lockIcon {
+  flex-shrink: 0;
+  color: #1768cc;
+  font-size: 24px;
+}
+
+.bottomSection p {
+  margin: 0;
+  color: #8795a6;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.backLink {
+  display: block;
+  width: fit-content;
+  margin: 24px auto 0;
+  color: #1768cc;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  text-align: center;
+}
+
+.backLink:hover {
+  text-decoration: underline;
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+  .container {
+    min-height: 610px;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1fr);
+  }
+  .brandPanel {
+    padding: 30px;
+  }
+  .brandContent h1 {
+    font-size: clamp(31px, 4vw, 38px);
+  }
+  .loginPanel {
+    padding: 40px 28px;
+  }
+}
+
+/* SMALL TABLET: prioritize usable form width */
+@media (max-width: 760px) {
+  .page {
+    padding: 22px;
+  }
+  .container {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    max-width: 520px;
+  }
+  .brandPanel {
+    display: none;
+  }
+  .loginPanel {
+    padding: 46px 42px;
+  }
+  .formWrapper {
+    max-width: 420px;
+  }
+  .mobileBrand {
+    display: block;
+    margin-bottom: 32px;
+  }
+  .mobileBrand img {
+    display: block;
+    width: 160px;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 480px) {
+  .page {
+    align-items: flex-start;
+    padding: 16px 12px;
+  }
+  .container {
+    width: 100%;
+    border-radius: 16px;
+  }
+  .loginPanel {
+    padding: 32px 22px 36px;
+  }
+  .mobileBrand {
+    margin-bottom: 27px;
+  }
+  .mobileBrand img {
+    width: 145px;
+  }
+  .formWrapper h2 {
+    font-size: 30px;
+  }
+  .subtitle {
+    margin-bottom: 26px;
+  }
+  .form {
+    gap: 18px;
+  }
+  .field input {
+    height: 48px;
+    font-size: 16px; /* avoids iOS zoom on focus */
+  }
+  .bottomSection {
+    margin-top: 24px;
+  }
+}
+
+/* EXTRA SMALL MOBILE */
+@media (max-width: 360px) {
+  .page {
+    padding: 10px;
+  }
+  .loginPanel {
+    padding: 25px 16px 30px;
+  }
+  .formWrapper h2 {
+    font-size: 27px;
+  }
+  .welcomeBadge {
+    font-size: 9px;
+    letter-spacing: .4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page *,
+  .page *::before,
+  .page *::after {
+    transition: none !important;
+  }
+}
+
+/* =========================================
+   SKYHUB ADMIN LOGIN — PREMIUM ANIMATION
+========================================= */
+
+/* Main Card — Smooth Entrance */
+.container {
+  animation: loginCardEnter 850ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes loginCardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Logo */
+.brand {
+  animation: loginFadeUp 700ms ease-out 200ms both;
+}
+
+/* Left Panel Content */
+.eyebrow {
+  animation: loginFadeUp 700ms ease-out 250ms both;
+}
+
+.brandContent h1 {
+  animation: loginFadeUp 750ms ease-out 350ms both;
+}
+
+.brandContent p {
+  animation: loginFadeUp 750ms ease-out 450ms both;
+}
+
+.brandFeatures {
+  animation: loginFadeUp 750ms ease-out 550ms both;
+}
+
+/* Right Panel Content */
+.welcomeBadge {
+  animation: loginFadeUp 650ms ease-out 250ms both;
+}
+
+.formWrapper h2 {
+  animation: loginFadeUp 650ms ease-out 350ms both;
+}
+
+.subtitle {
+  animation: loginFadeUp 650ms ease-out 420ms both;
+}
+
+.form {
+  animation: loginFadeUp 750ms ease-out 500ms both;
+}
+
+.bottomSection,
+.backLink {
+  animation: loginFadeUp 700ms ease-out 650ms both;
+}
+
+/* Shared Smooth Fade */
+@keyframes loginFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Input Focus Effect */
+.field input {
+  transition:
+    border-color 220ms ease,
+    box-shadow 220ms ease,
+    background-color 220ms ease;
+}
+
+.field input:focus {
+  border-color: #2479db;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(36, 121, 219, 0.11);
+}
+
+/* Sign In Button */
+.submitButton {
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease,
+    filter 220ms ease;
+}
+
+.submitButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(21, 95, 201, 0.24);
+  filter: brightness(1.05);
+}
+
+.submitButton:active {
+  transform: translateY(0);
+  box-shadow: 0 3px 10px rgba(21, 95, 201, 0.14);
+}
+
+/* Accessibility — Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .container,
+  .brand,
+  .eyebrow,
+  .brandContent h1,
+  .brandContent p,
+  .brandFeatures,
+  .welcomeBadge,
+  .formWrapper h2,
+  .subtitle,
+  .form,
+  .bottomSection,
+  .backLink {
+    animation: none !important;
+  }
+
+  .field input,
+  .submitButton {
+    transition: none !important;
+  }
+}
+
+
+/* =========================================
+   SKYHUB ADMIN LOGIN — SMOKED GLASS V2
+   Screen styling only; layout retained.
+========================================= */
+@media screen {
+  .page {
+    background:
+      radial-gradient(ellipse at 12% 12%, rgba(112, 168, 229, .24), transparent 48%),
+      radial-gradient(ellipse at 92% 86%, rgba(120, 166, 218, .28), transparent 52%),
+      radial-gradient(ellipse at 68% 5%, rgba(255, 255, 255, .95), transparent 44%),
+      linear-gradient(135deg, #edf4fc, #dce9f8 55%, #eaf1fa);
+  }
+
+  .container {
+    background: rgba(255, 255, 255, .46);
+    border: 1px solid rgba(255, 255, 255, .92);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, .98),
+      0 25px 75px rgba(14, 48, 91, .15),
+      0 4px 14px rgba(14, 48, 91, .055);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+  }
+
+  /* Deep navy smoked glass, preserving the existing brand palette. */
+  .brandPanel {
+    background:
+      radial-gradient(ellipse at 95% 8%, rgba(90, 170, 255, .30), transparent 48%),
+      radial-gradient(ellipse at 5% 100%, rgba(35, 100, 177, .24), transparent 54%),
+      linear-gradient(145deg, rgba(7, 29, 61, .98), rgba(11, 57, 119, .93));
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, .2),
+      inset -1px 0 0 rgba(255, 255, 255, .16);
+  }
+
+  .brandPanel::after {
+    border-color: rgba(175, 215, 255, .2);
+    background: radial-gradient(circle at 30% 20%, rgba(255, 255, 255, .07), transparent 66%);
+    box-shadow: 0 0 0 25px rgba(144, 195, 255, .025), 0 0 0 50px rgba(144, 195, 255, .018);
+  }
+
+  .brand {
+    background: linear-gradient(145deg, #fff, #edf5ff);
+    box-shadow: inset 0 1px 0 #fff, 0 7px 22px rgba(2, 16, 40, .17);
+  }
+
+  .eyebrow {
+    background: linear-gradient(145deg, rgba(255,255,255,.12), rgba(255,255,255,.035));
+    border-color: rgba(190, 223, 255, .32);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.13);
+  }
+
+  .brandFeatures span {
+    background: linear-gradient(145deg, rgba(255,255,255,.14), rgba(255,255,255,.045));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.15), 0 3px 9px rgba(4, 22, 48, .08);
+  }
+
+  .brandContent p { color: #d2e2f5; }
+  .brandFooter { color: #bcd2ec; }
+
+  /* Frosted form surface: no extra wrapper or dimensions. */
+  .loginPanel {
+    background:
+      radial-gradient(ellipse at 100% 0%, rgba(158, 202, 250, .22), transparent 56%),
+      linear-gradient(145deg, rgba(255,255,255,.78), rgba(225,237,251,.38));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.88);
+  }
+
+  .welcomeBadge {
+    background: linear-gradient(145deg, rgba(255,255,255,.94), rgba(181,215,251,.65));
+    color: #1559ad;
+    box-shadow: inset 0 1px 0 #fff, 0 3px 10px rgba(30,80,135,.07);
+  }
+
+  .subtitle { color: #536e89; }
+
+  .field input {
+    border-color: rgba(136, 167, 200, .48);
+    background: linear-gradient(180deg, rgba(218,232,248,.48), rgba(255,255,255,.9));
+    box-shadow: inset 0 2px 5px rgba(23,65,110,.055), 0 1px 0 rgba(255,255,255,.9);
+    color: #112745;
+  }
+
+  .field input::placeholder { color: #657b93; }
+
+  .field input:focus {
+    background: rgba(255,255,255,.94);
+    border-color: #2479db;
+    box-shadow: 0 0 0 4px rgba(36,121,219,.12), inset 0 1px 3px rgba(23,65,110,.035);
+  }
+
+  .togglePassword:hover {
+    background: rgba(36,121,219,.08);
+    color: #1255ad;
+  }
+
+  .submitButton {
+    background:
+      linear-gradient(180deg, rgba(255,255,255,.16), transparent 60%),
+      linear-gradient(135deg, #155fc9, #1175bf);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 7px 20px rgba(21,95,201,.22);
+  }
+
+  .submitButton:hover:not(:disabled) {
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 10px 24px rgba(21,95,201,.27);
+  }
+
+  .submitButton:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+    transform: none;
+    filter: none;
+  }
+
+  .message {
+    background: linear-gradient(145deg, rgba(255,250,237,.96), rgba(249,222,175,.58));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.9);
+    color: #805611;
+  }
+
+  .bottomSection {
+    border-top-color: rgba(132,164,198,.25);
+  }
+
+  .bottomSection p { color: #58738e; }
+  .backLink { color: #1559ad; }
+}
+
+/* Keep the existing reduced-motion behavior, including hover transforms. */
+@media screen and (prefers-reduced-motion: reduce) {
+  .submitButton:hover,
+  .submitButton:active {
+    transform: none;
+  }
+}
+/* =========================================
+   FORGOT PASSWORD LINK
+========================================= */
+
+.passwordLabel {
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.forgotPasswordLink {
+  color: #1768cc;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.forgotPasswordLink:hover {
+  color: #0b3977;
+  text-decoration: underline;
+}
+
+.forgotPasswordLink:focus-visible {
+  outline: 2px solid #1768cc;
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+
+@media (max-width: 360px) {
+  .forgotPasswordLink {
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .forgotPasswordLink {
+    transition: none;
+  }
+}

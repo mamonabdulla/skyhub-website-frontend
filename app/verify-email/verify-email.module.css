@@ -1,0 +1,511 @@
+
+/* =========================================
+   SKYHUB EMAIL VERIFICATION PAGE
+   CLEAN • MODERN • RESPONSIVE
+========================================= */
+
+.page,
+.page * {
+  box-sizing: border-box;
+}
+
+.page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 40px 20px;
+
+  background:
+    radial-gradient(
+      circle at 12% 18%,
+      rgba(28, 113, 221, 0.09),
+      transparent 38%
+    ),
+    radial-gradient(
+      circle at 90% 85%,
+      rgba(68, 162, 232, 0.07),
+      transparent 35%
+    ),
+    linear-gradient(135deg, #f4f8ff, #edf4fc);
+
+  font-family: "Barlow", Arial, sans-serif;
+}
+
+/* =========================================
+   MAIN CARD
+========================================= */
+
+.card {
+  width: 100%;
+  max-width: 460px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  padding: 42px 38px 34px;
+
+  background: #ffffff;
+
+  border: 1px solid #e7edf6;
+  border-radius: 22px;
+
+  box-shadow:
+    0 20px 60px rgba(22, 62, 114, 0.07),
+    0 4px 15px rgba(22, 62, 114, 0.03);
+
+  text-align: center;
+
+  animation: cardEntrance 650ms ease both;
+}
+
+/* =========================================
+   LOGO
+========================================= */
+
+.logoLink {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  margin: 0;
+  padding: 0;
+
+  text-decoration: none;
+}
+
+.logo {
+  display: block;
+
+  width: 170px;
+  max-width: 100%;
+  height: auto;
+
+  margin: 0 auto;
+
+  object-fit: contain;
+}
+
+/* =========================================
+   ACADEMY BADGE
+========================================= */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: fit-content;
+  max-width: 100%;
+
+  margin: 19px auto 0;
+  padding: 8px 15px;
+
+  border: 1px solid #dceaff;
+  border-radius: 30px;
+
+  background: #eef5ff;
+  color: #1766cb;
+
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 1px;
+
+  text-align: center;
+}
+
+/* =========================================
+   VERIFICATION STATUS ICON
+========================================= */
+
+.statusIcon {
+  flex-shrink: 0;
+
+  width: 78px;
+  height: 78px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin: 30px auto 22px;
+
+  border-radius: 50%;
+
+  font-family: Arial, sans-serif;
+  font-size: 37px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* SUCCESS */
+
+.success {
+  color: #168657;
+
+  background: #eaf9f0;
+  border: 2px solid #bdebd3;
+
+  animation: successPop 600ms ease both;
+}
+
+/* ERROR / INVALID / EXPIRED */
+
+.failed {
+  color: #db852e;
+
+  background: #fff5e9;
+  border: 2px solid #ffdfb8;
+}
+
+/* LOADING */
+
+.loading {
+  color: #1766cb;
+
+  background: #eef5ff;
+  border: 2px solid #d7e7ff;
+
+  animation: pulse 1400ms ease-in-out infinite;
+}
+
+/* =========================================
+   HEADING AND DESCRIPTION
+========================================= */
+
+.card > div[role="status"] {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.card h1 {
+  width: 100%;
+
+  margin: 0;
+
+  color: #142c49;
+
+  font-family: "Barlow", Arial, sans-serif;
+  font-size: clamp(25px, 3.5vw, 30px);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.6px;
+
+  text-align: center;
+}
+
+.description {
+  width: 100%;
+  max-width: 350px;
+
+  margin: 13px auto 0;
+
+  color: #718197;
+
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.7;
+
+  text-align: center;
+}
+
+/* =========================================
+   PRIMARY BUTTON
+========================================= */
+
+.primaryButton {
+  width: 100%;
+  min-height: 50px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  margin: 29px 0 0;
+  padding: 12px 20px;
+
+  border: none;
+  border-radius: 10px;
+
+  background: linear-gradient(
+    110deg,
+    #1764cf,
+    #168de0
+  );
+
+  color: #ffffff;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+
+  text-align: center;
+  text-decoration: none;
+
+  cursor: pointer;
+
+  transition:
+    transform 200ms ease,
+    box-shadow 200ms ease,
+    filter 200ms ease;
+}
+
+.primaryButton:hover {
+  transform: translateY(-2px);
+
+  box-shadow: 0 9px 22px rgba(21, 95, 201, 0.2);
+
+  filter: brightness(1.03);
+}
+
+.primaryButton:active {
+  transform: translateY(0);
+}
+
+.primaryButton:focus-visible,
+.logoLink:focus-visible,
+.backLink:focus-visible {
+  outline: 3px solid #7bb7ff;
+  outline-offset: 4px;
+}
+
+.primaryButton span {
+  font-size: 19px;
+  line-height: 1;
+}
+
+/* =========================================
+   SECURITY FOOTER
+========================================= */
+
+.footer {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  margin: 27px 0 0;
+  padding: 20px 0 0;
+
+  border-top: 1px solid #edf0f5;
+
+  color: #8a99aa;
+
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+
+  text-align: center;
+}
+
+.lock {
+  color: #1766cb;
+  font-size: 11px;
+}
+
+/* =========================================
+   BACK TO WEBSITE
+========================================= */
+
+.backLink {
+  display: inline-block;
+
+  margin: 17px auto 0;
+
+  color: #1766cb;
+
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+
+  text-align: center;
+  text-decoration: none;
+
+  transition: color 200ms ease;
+}
+
+.backLink:hover {
+  color: #0c4ba5;
+  text-decoration: underline;
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes cardEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes successPop {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: scale(0.96);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 768px) {
+  .page {
+    padding: 35px 22px;
+  }
+
+  .card {
+    max-width: 450px;
+    padding: 38px 32px 32px;
+  }
+
+  .logo {
+    width: 160px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+  .page {
+    padding: 24px 15px;
+  }
+
+  .card {
+    max-width: 100%;
+
+    padding: 34px 22px 28px;
+
+    border-radius: 17px;
+  }
+
+  .logo {
+    width: 150px;
+  }
+
+  .badge {
+    margin-top: 17px;
+
+    padding: 7px 12px;
+
+    font-size: 9px;
+    letter-spacing: 0.6px;
+  }
+
+  .statusIcon {
+    width: 70px;
+    height: 70px;
+
+    margin-top: 27px;
+    margin-bottom: 20px;
+
+    font-size: 34px;
+  }
+
+  .card h1 {
+    font-size: clamp(23px, 6vw, 27px);
+    letter-spacing: -0.4px;
+  }
+
+  .description {
+    margin-top: 12px;
+
+    font-size: 13px;
+    line-height: 1.65;
+  }
+
+  .primaryButton {
+    min-height: 48px;
+
+    margin-top: 26px;
+
+    font-size: 13px;
+  }
+
+  .footer {
+    margin-top: 24px;
+    padding-top: 19px;
+
+    font-size: 11px;
+  }
+
+  .backLink {
+    margin-top: 16px;
+    font-size: 11px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 360px) {
+  .card {
+    padding: 29px 17px 25px;
+  }
+
+  .badge {
+    font-size: 8px;
+  }
+
+  .card h1 {
+    font-size: 22px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .success,
+  .loading {
+    animation: none;
+  }
+
+  .primaryButton,
+  .backLink {
+    transition: none;
+  }
+}

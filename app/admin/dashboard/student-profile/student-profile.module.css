@@ -1,0 +1,1753 @@
+/* =====================================
+   STUDENT 360 PROFILE — SEARCH PAGE
+===================================== */
+
+.page,
+.page * {
+  box-sizing: border-box;
+}
+
+.page {
+  width: 100%;
+  min-width: 0;
+  min-height: 100vh;
+  padding: 26px;
+  background: #f3f6fb;
+  color: #142e4e;
+}
+
+/* =====================================
+   PAGE HERO
+===================================== */
+
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  overflow: hidden;
+
+  padding: 34px 36px;
+  margin-bottom: 24px;
+
+  border: 1px solid #dfe7f1;
+  border-radius: 20px;
+
+  background: linear-gradient(
+    120deg,
+    #ffffff 15%,
+    #edf4ff 100%
+  );
+
+  box-shadow: 0 5px 20px
+    rgba(20, 46, 78, 0.035);
+}
+
+.heroContent {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+}
+
+.eyebrow {
+  display: inline-block;
+
+  margin-bottom: 12px;
+
+  color: #3476bb;
+
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+
+.hero h1 {
+  margin: 0 0 12px;
+
+  color: #102e50;
+
+  font-size: clamp(26px, 3vw, 36px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -1px;
+}
+
+.hero p {
+  max-width: 680px;
+
+  margin: 0;
+
+  color: #64748b;
+
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.heroIcon {
+  flex: 0 0 88px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 88px;
+  height: 88px;
+
+  border: 1px solid #d3e3fa;
+  border-radius: 24px;
+
+  background: #e0edff;
+  color: #1d67bc;
+}
+
+.heroIcon svg {
+  width: 45px;
+  height: 45px;
+}
+
+/* =====================================
+   SEARCH PANEL
+===================================== */
+
+.searchPanel {
+  padding: 26px;
+
+  margin-bottom: 24px;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+
+  background: #ffffff;
+
+  box-shadow: 0 4px 16px
+    rgba(20, 46, 78, 0.035);
+}
+
+.sectionHeading {
+  margin-bottom: 20px;
+}
+
+.sectionHeading h2 {
+  margin: 0 0 7px;
+
+  color: #142e4e;
+
+  font-size: 19px;
+  font-weight: 750;
+}
+
+.sectionHeading p {
+  margin: 0;
+
+  color: #64748b;
+
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+/* =====================================
+   SEARCH FORM
+===================================== */
+
+.searchForm {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.searchInputWrap {
+  position: relative;
+
+  flex: 1;
+  min-width: 0;
+}
+
+.searchIcon {
+  position: absolute;
+  top: 50%;
+  left: 16px;
+
+  display: flex;
+  align-items: center;
+
+  color: #8294aa;
+
+  transform: translateY(-50%);
+
+  pointer-events: none;
+}
+
+.searchInput {
+  display: block;
+
+  width: 100%;
+  height: 54px;
+
+  padding: 0 16px 0 48px;
+
+  border: 1px solid #dce4ee;
+  border-radius: 11px;
+
+  outline: none;
+
+  background: #f8fafc;
+  color: #142e4e;
+
+  font-family: inherit;
+  font-size: 14px;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.searchInput::placeholder {
+  color: #94a3b8;
+}
+
+.searchInput:focus {
+  border-color: #3b82d6;
+
+  background: #ffffff;
+
+  box-shadow: 0 0 0 4px
+    rgba(59, 130, 214, 0.1);
+}
+
+.searchButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  min-width: 164px;
+  min-height: 54px;
+
+  padding: 0 22px;
+
+  border: 1px solid transparent;
+  border-radius: 11px;
+
+  background: linear-gradient(
+    135deg,
+    #2378dc,
+    #1755ae
+  );
+
+  color: #ffffff;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+
+  white-space: nowrap;
+  cursor: pointer;
+
+  box-shadow: 0 4px 12px
+    rgba(23, 85, 174, 0.16);
+
+  transition:
+    background 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.searchButton:hover:not(:disabled) {
+  background: linear-gradient(
+    135deg,
+    #1b6dca,
+    #12458f
+  );
+
+  transform: translateY(-1px);
+}
+
+.searchButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.clearButton {
+  min-height: 54px;
+
+  padding: 0 20px;
+
+  border: 1px solid #dce4ee;
+  border-radius: 11px;
+
+  background: #ffffff;
+  color: #64748b;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.clearButton:hover {
+  background: #f1f5f9;
+  color: #142e4e;
+}
+
+/* =====================================
+   SEARCH HINTS
+===================================== */
+
+.searchHints {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  margin-top: 15px;
+}
+
+.searchHints span {
+  padding: 6px 11px;
+
+  border: 1px solid #e6edf5;
+  border-radius: 6px;
+
+  background: #f5f8fc;
+  color: #64748b;
+
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* =====================================
+   ERROR MESSAGE
+===================================== */
+
+.errorBox {
+  padding: 15px 18px;
+
+  margin-bottom: 22px;
+
+  border: 1px solid #fecaca;
+  border-radius: 10px;
+
+  background: #fff1f2;
+  color: #b91c1c;
+
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.6;
+
+  overflow-wrap: anywhere;
+}
+
+/* =====================================
+   INITIAL / EMPTY / LOADING STATES
+===================================== */
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 290px;
+
+  padding: 40px 24px;
+
+  border: 1px dashed #d4dfec;
+  border-radius: 18px;
+
+  background: #ffffff;
+
+  text-align: center;
+}
+
+.emptyIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 68px;
+  height: 68px;
+
+  margin-bottom: 20px;
+
+  border-radius: 20px;
+
+  background: #edf4ff;
+  color: #3379c5;
+}
+
+.emptyIcon svg {
+  width: 32px;
+  height: 32px;
+}
+
+.emptyState h3 {
+  margin: 0 0 10px;
+
+  color: #183858;
+
+  font-size: 18px;
+  font-weight: 750;
+}
+
+.emptyState p {
+  max-width: 440px;
+
+  margin: 0;
+
+  color: #8492a6;
+
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.spinner {
+  width: 38px;
+  height: 38px;
+
+  margin-bottom: 22px;
+
+  border: 3px solid #dce9fa;
+  border-top-color: #2378dc;
+  border-radius: 50%;
+
+  animation: profileSpin 0.8s linear infinite;
+}
+
+@keyframes profileSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =====================================
+   SEARCH RESULTS
+===================================== */
+
+.resultsSection {
+  width: 100%;
+  min-width: 0;
+}
+
+.resultsHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  margin: 6px 0 20px;
+}
+
+.resultsHeader h2 {
+  margin: 0 0 6px;
+
+  color: #142e4e;
+
+  font-size: 20px;
+  font-weight: 750;
+}
+
+.resultsHeader p {
+  margin: 0;
+
+  color: #7b8a9f;
+
+  font-size: 13px;
+  line-height: 1.6;
+
+  overflow-wrap: anywhere;
+}
+
+.resultsHeader p strong {
+  color: #24486c;
+  font-weight: 650;
+}
+
+.resultCount {
+  flex-shrink: 0;
+
+  padding: 8px 13px;
+
+  border: 1px solid #dbe8f9;
+  border-radius: 8px;
+
+  background: #eaf2ff;
+  color: #2563a7;
+
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* =====================================
+   STUDENT GRID
+===================================== */
+
+.studentGrid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  align-items: stretch;
+  gap: 18px;
+}
+
+/* =====================================
+   STUDENT CARD
+===================================== */
+
+.studentCard {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  padding: 22px;
+
+  border: 1px solid #e0e7f0;
+  border-radius: 17px;
+
+  background: #ffffff;
+
+  box-shadow: 0 4px 14px
+    rgba(20, 46, 78, 0.035);
+
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.studentCard:hover {
+  transform: translateY(-3px);
+
+  border-color: #b9d4f5;
+
+  box-shadow: 0 8px 24px
+    rgba(20, 46, 78, 0.08);
+}
+
+/* =====================================
+   STUDENT IDENTITY
+===================================== */
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  min-width: 0;
+
+  padding-bottom: 18px;
+
+  border-bottom: 1px solid #edf1f6;
+}
+
+.studentAvatar {
+  flex: 0 0 58px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 58px;
+  height: 58px;
+
+  overflow: hidden;
+
+  border: 1px solid #dbe8fa;
+  border-radius: 15px;
+
+  background: linear-gradient(
+    135deg,
+    #eaf2ff,
+    #d9eaff
+  );
+
+  color: #286ab7;
+}
+
+.studentAvatar span {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.studentAvatar img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+}
+
+.studentIdentity {
+  flex: 1;
+  min-width: 0;
+}
+
+.studentIdentity h3 {
+  margin: 0 0 6px;
+
+  color: #142e4e;
+
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.4;
+
+  overflow-wrap: anywhere;
+}
+
+.studentIdentity p {
+  margin: 0 0 8px;
+
+  color: #8492a6;
+
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+/* =====================================
+   STUDENT STATUS
+===================================== */
+
+.activeBadge,
+.inactiveBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+
+  padding: 4px 8px;
+
+  border-radius: 5px;
+
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.activeBadge {
+  background: #e8f7ef;
+  color: #16834e;
+}
+
+.inactiveBadge {
+  background: #f1f3f6;
+  color: #64748b;
+}
+
+.statusDot {
+  flex: 0 0 6px;
+
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+
+  background: currentColor;
+}
+
+/* =====================================
+   CONTACT INFORMATION
+===================================== */
+
+.contactList {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+
+  flex: 1;
+
+  margin: 19px 0 22px;
+}
+
+.contactRow {
+  display: grid;
+
+  grid-template-columns:
+    minmax(85px, 0.85fr)
+    minmax(0, 1.15fr);
+
+  align-items: start;
+  gap: 10px;
+
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.contactRow dt {
+  margin: 0;
+
+  color: #7a8a9e;
+
+  font-weight: 500;
+}
+
+.contactRow dd {
+  min-width: 0;
+
+  margin: 0;
+
+  color: #254460;
+
+  font-weight: 650;
+  text-align: right;
+
+  overflow-wrap: anywhere;
+}
+
+/* =====================================
+   VIEW FULL PROFILE BUTTON
+===================================== */
+
+.profileButton {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  width: 100%;
+  min-height: 45px;
+
+  margin-top: auto;
+  padding: 11px 15px;
+
+  border: 1px solid #d6e5f9;
+  border-radius: 9px;
+
+  background: #edf4ff;
+  color: #1a61b3;
+
+  font-size: 12px;
+  font-weight: 750;
+
+  text-decoration: none;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.profileButton:hover {
+  border-color: #216bc5;
+
+  background: #216bc5;
+  color: #ffffff;
+}
+
+.profileButton span:last-child {
+  font-size: 18px;
+  line-height: 1;
+}
+
+/* =====================================
+   PAGINATION
+===================================== */
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  margin-top: 24px;
+  padding: 16px 20px;
+
+  border: 1px solid #e0e7f0;
+  border-radius: 12px;
+
+  background: #ffffff;
+}
+
+.pagination > span {
+  color: #64748b;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.paginationActions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.paginationActions button {
+  min-height: 36px;
+
+  padding: 8px 15px;
+
+  border: 1px solid #dbe4ef;
+  border-radius: 7px;
+
+  background: #ffffff;
+  color: #265b92;
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.paginationActions button:hover:not(:disabled) {
+  border-color: #b4cfee;
+  background: #edf4ff;
+}
+
+.paginationActions button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* =====================================
+   KEYBOARD ACCESSIBILITY
+===================================== */
+
+.searchButton:focus-visible,
+.clearButton:focus-visible,
+.profileButton:focus-visible,
+.paginationActions button:focus-visible {
+  outline: 3px solid #91bdf0;
+  outline-offset: 3px;
+}
+
+/* =====================================
+   RESPONSIVE — LARGE DESKTOP
+===================================== */
+
+@media (max-width: 1350px) {
+  .studentGrid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* =====================================
+   RESPONSIVE — TABLET
+===================================== */
+
+@media (max-width: 900px) {
+  .page {
+    padding: 20px;
+  }
+
+  .hero {
+    padding: 28px;
+  }
+
+  .heroIcon {
+    flex-basis: 72px;
+
+    width: 72px;
+    height: 72px;
+
+    border-radius: 20px;
+  }
+
+  .heroIcon svg {
+    width: 36px;
+    height: 36px;
+  }
+
+  .searchPanel {
+    padding: 22px;
+  }
+
+  .studentCard {
+    padding: 18px;
+  }
+
+  .studentGrid {
+    gap: 14px;
+  }
+}
+
+/* =====================================
+   RESPONSIVE — MOBILE
+===================================== */
+
+@media (max-width: 640px) {
+  .page {
+    padding: 14px;
+  }
+
+  .hero {
+    align-items: flex-start;
+    gap: 12px;
+
+    padding: 23px 18px;
+
+    margin-bottom: 18px;
+
+    border-radius: 14px;
+  }
+
+  .eyebrow {
+    margin-bottom: 9px;
+
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .hero h1 {
+    margin-bottom: 9px;
+
+    font-size: 25px;
+    letter-spacing: -0.6px;
+  }
+
+  .hero p {
+    font-size: 12px;
+    line-height: 1.75;
+  }
+
+  .heroIcon {
+    display: none;
+  }
+
+  .searchPanel {
+    padding: 18px;
+
+    margin-bottom: 18px;
+
+    border-radius: 14px;
+  }
+
+  .sectionHeading {
+    margin-bottom: 16px;
+  }
+
+  .sectionHeading h2 {
+    font-size: 17px;
+  }
+
+  .sectionHeading p {
+    font-size: 12px;
+  }
+
+  .searchForm {
+    flex-wrap: wrap;
+    gap: 9px;
+  }
+
+  .searchInputWrap {
+    flex: 1 0 100%;
+  }
+
+  .searchInput {
+    height: 49px;
+
+    font-size: 13px;
+  }
+
+  .searchButton {
+    flex: 1;
+
+    min-width: 0;
+    min-height: 46px;
+
+    padding: 0 14px;
+  }
+
+  .clearButton {
+    min-height: 46px;
+
+    padding: 0 16px;
+  }
+
+  .searchHints {
+    gap: 6px;
+
+    margin-top: 12px;
+  }
+
+  .searchHints span {
+    padding: 5px 8px;
+
+    font-size: 10px;
+  }
+
+  .studentGrid {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .studentCard {
+    padding: 18px;
+
+    border-radius: 14px;
+  }
+
+  .resultsHeader {
+    align-items: flex-start;
+    gap: 10px;
+
+    margin-bottom: 16px;
+  }
+
+  .resultsHeader h2 {
+    font-size: 17px;
+  }
+
+  .resultsHeader p {
+    font-size: 11px;
+  }
+
+  .resultCount {
+    padding: 7px 9px;
+
+    font-size: 10px;
+  }
+
+  .emptyState {
+    min-height: 240px;
+
+    padding: 30px 18px;
+
+    border-radius: 14px;
+  }
+
+  .emptyState h3 {
+    font-size: 16px;
+  }
+
+  .emptyState p {
+    font-size: 12px;
+  }
+
+  .pagination {
+    flex-direction: column;
+
+    padding: 14px;
+  }
+
+  .paginationActions {
+    width: 100%;
+  }
+
+  .paginationActions button {
+    flex: 1;
+  }
+}
+
+/* =====================================
+   REDUCED MOTION
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .studentCard,
+  .searchButton,
+  .clearButton,
+  .searchInput,
+  .profileButton,
+  .paginationActions button {
+    transition: none;
+  }
+
+  .studentCard:hover,
+  .searchButton:hover:not(:disabled) {
+    transform: none;
+  }
+
+  .spinner {
+    animation: none;
+  }
+}
+
+/* =====================================
+   LIVE SEARCH — AUTOCOMPLETE DROPDOWN
+===================================== */
+
+.searchPanel {
+  position: relative;
+  z-index: 20;
+  overflow: visible;
+}
+
+.searchInputWrap {
+  position: relative;
+  overflow: visible;
+}
+
+.searchInputWrap:focus-within {
+  z-index: 30;
+}
+
+/* =====================================
+   SUGGESTIONS DROPDOWN
+===================================== */
+
+.suggestionsDropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  z-index: 100;
+
+  min-width: 0;
+
+  overflow: hidden;
+
+  border: 1px solid #d6e2ef;
+  border-radius: 13px;
+
+  background: #ffffff;
+
+  box-shadow:
+    0 15px 40px rgba(20, 46, 78, 0.14),
+    0 4px 10px rgba(20, 46, 78, 0.06);
+
+  animation: suggestionAppear 0.16s ease-out;
+}
+
+@keyframes suggestionAppear {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =====================================
+   DROPDOWN HEADER
+===================================== */
+
+.suggestionsHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  padding: 13px 16px;
+
+  border-bottom: 1px solid #e6edf5;
+
+  background: #f6f9fd;
+}
+
+.suggestionsHeader > span {
+  color: #365676;
+
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.5px;
+}
+
+.suggestionsHeader > small {
+  color: #72859c;
+
+  font-size: 10px;
+  font-weight: 650;
+
+  white-space: nowrap;
+}
+
+/* =====================================
+   SUGGESTIONS LIST
+===================================== */
+
+.suggestionsList {
+  display: flex;
+  flex-direction: column;
+
+  max-height: 380px;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  overscroll-behavior: contain;
+
+  scrollbar-width: thin;
+  scrollbar-color: #c5d5e7 #f5f8fc;
+}
+
+.suggestionsList::-webkit-scrollbar {
+  width: 5px;
+}
+
+.suggestionsList::-webkit-scrollbar-track {
+  background: #f5f8fc;
+}
+
+.suggestionsList::-webkit-scrollbar-thumb {
+  border-radius: 10px;
+  background: #c5d5e7;
+}
+
+/* =====================================
+   INDIVIDUAL STUDENT SUGGESTION
+===================================== */
+
+.suggestionItem {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  width: 100%;
+  min-width: 0;
+
+  padding: 14px 16px;
+
+  border-bottom: 1px solid #edf1f6;
+
+  background: #ffffff;
+  color: #142e4e;
+
+  text-decoration: none;
+
+  cursor: pointer;
+
+  transition:
+    background 0.18s ease,
+    color 0.18s ease;
+}
+
+.suggestionItem:last-child {
+  border-bottom: none;
+}
+
+.suggestionItem:hover,
+.suggestionItem:focus-visible {
+  background: #edf4ff;
+  color: #175bb2;
+}
+
+.suggestionItem:focus-visible {
+  outline: 2px solid #6ba4e4;
+  outline-offset: -2px;
+}
+
+.suggestionItem::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+
+  width: 3px;
+
+  background: #2675ce;
+
+  opacity: 0;
+
+  content: "";
+
+  transition: opacity 0.18s ease;
+}
+
+.suggestionItem:hover::before,
+.suggestionItem:focus-visible::before {
+  opacity: 1;
+}
+
+/* =====================================
+   SUGGESTION STUDENT AVATAR
+===================================== */
+
+.suggestionAvatar {
+  flex: 0 0 46px;
+
+  width: 46px;
+  height: 46px;
+}
+
+.suggestionAvatar .studentAvatar {
+  width: 46px;
+  height: 46px;
+
+  border-radius: 12px;
+
+  background: linear-gradient(
+    135deg,
+    #edf4ff,
+    #dceaff
+  );
+}
+
+.suggestionAvatar .studentAvatar span {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.suggestionAvatar .studentAvatar img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+}
+
+/* =====================================
+   STUDENT IDENTITY INFORMATION
+===================================== */
+
+.suggestionIdentity {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  flex: 1;
+  min-width: 0;
+}
+
+.suggestionIdentity > strong {
+  display: block;
+
+  color: #173c63;
+
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+.suggestionIdentity > span {
+  display: block;
+
+  color: #71849a;
+
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+.suggestionIdentity > small {
+  display: block;
+
+  color: #8a98aa;
+
+  font-size: 11px;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+/* =====================================
+   STUDENT STATUS & ARROW
+===================================== */
+
+.suggestionRight {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  flex-shrink: 0;
+
+  color: #8ba1b9;
+}
+
+.suggestionRight > svg {
+  flex-shrink: 0;
+
+  transition:
+    color 0.18s ease,
+    transform 0.18s ease;
+}
+
+.suggestionItem:hover .suggestionRight > svg,
+.suggestionItem:focus-visible .suggestionRight > svg {
+  color: #175bb2;
+
+  transform: translateX(3px);
+}
+
+.suggestionActive,
+.suggestionInactive {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+
+  padding: 4px 8px;
+
+  border-radius: 5px;
+
+  font-size: 9px;
+  font-weight: 750;
+  line-height: 1.5;
+
+  white-space: nowrap;
+}
+
+.suggestionActive {
+  background: #e8f7ef;
+  color: #15834d;
+}
+
+.suggestionInactive {
+  background: #edf1f5;
+  color: #718096;
+}
+
+.suggestionActive::before,
+.suggestionInactive::before {
+  width: 5px;
+  height: 5px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: currentColor;
+
+  content: "";
+}
+
+/* =====================================
+   LOADING / EMPTY / ERROR STATES
+===================================== */
+
+.suggestionsState {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  min-height: 95px;
+
+  padding: 22px 16px;
+
+  color: #8493a7;
+
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.7;
+
+  text-align: center;
+
+  overflow-wrap: anywhere;
+}
+
+.suggestionsState > svg {
+  flex-shrink: 0;
+
+  color: #9aadc1;
+}
+
+/* =====================================
+   AUTOCOMPLETE LOADING SPINNER
+===================================== */
+
+.suggestionSpinner {
+  display: inline-block;
+
+  flex: 0 0 19px;
+
+  width: 19px;
+  height: 19px;
+
+  border: 2px solid #dce8f6;
+  border-top-color: #2675ce;
+  border-radius: 50%;
+
+  animation: suggestionSpin 0.7s linear infinite;
+}
+
+@keyframes suggestionSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =====================================
+   VIEW ALL SEARCH RESULTS
+===================================== */
+
+.viewAllSuggestions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  width: 100%;
+  min-height: 43px;
+
+  padding: 12px 16px;
+
+  border: 0;
+  border-top: 1px solid #dfe8f3;
+
+  background: #f3f7fd;
+  color: #2369b8;
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 750;
+
+  cursor: pointer;
+
+  transition:
+    background 0.18s ease,
+    color 0.18s ease;
+}
+
+.viewAllSuggestions:hover {
+  background: #e5efff;
+  color: #124e98;
+}
+
+.viewAllSuggestions:focus-visible {
+  outline: 2px solid #6ba4e4;
+  outline-offset: -3px;
+}
+
+.viewAllSuggestions > span:last-child {
+  font-size: 17px;
+  line-height: 1;
+}
+
+/* =====================================
+   AUTOCOMPLETE — TABLET
+===================================== */
+
+@media (max-width: 900px) {
+  .suggestionItem {
+    gap: 11px;
+    padding: 12px 14px;
+  }
+
+  .suggestionRight {
+    gap: 6px;
+  }
+
+  .suggestionsList {
+    max-height: 340px;
+  }
+}
+
+/* =====================================
+   AUTOCOMPLETE — MOBILE
+===================================== */
+
+@media (max-width: 640px) {
+  .suggestionsDropdown {
+    top: calc(100% + 6px);
+
+    border-radius: 10px;
+  }
+
+  .suggestionsHeader {
+    padding: 11px 12px;
+  }
+
+  .suggestionsHeader > span {
+    font-size: 10px;
+  }
+
+  .suggestionsHeader > small {
+    font-size: 9px;
+  }
+
+  .suggestionItem {
+    gap: 10px;
+
+    padding: 12px 10px;
+  }
+
+  .suggestionAvatar {
+    flex-basis: 38px;
+
+    width: 38px;
+    height: 38px;
+  }
+
+  .suggestionAvatar .studentAvatar {
+    width: 38px;
+    height: 38px;
+
+    border-radius: 9px;
+  }
+
+  .suggestionAvatar .studentAvatar span {
+    font-size: 13px;
+  }
+
+  .suggestionIdentity {
+    gap: 3px;
+  }
+
+  .suggestionIdentity > strong {
+    font-size: 12px;
+  }
+
+  .suggestionIdentity > span {
+    font-size: 9px;
+  }
+
+  .suggestionIdentity > small {
+    font-size: 10px;
+  }
+
+  .suggestionRight {
+    gap: 5px;
+  }
+
+  .suggestionRight > svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .suggestionActive,
+  .suggestionInactive {
+    padding: 3px 6px;
+
+    font-size: 8px;
+  }
+
+  .suggestionsList {
+    max-height: 280px;
+  }
+
+  .suggestionsState {
+    min-height: 80px;
+
+    padding: 18px 12px;
+
+    font-size: 11px;
+  }
+
+  .viewAllSuggestions {
+    min-height: 40px;
+
+    font-size: 11px;
+  }
+}
+
+/* =====================================
+   AUTOCOMPLETE — SMALL MOBILE
+===================================== */
+
+@media (max-width: 380px) {
+  .suggestionActive,
+  .suggestionInactive {
+    display: none;
+  }
+}
+
+/* =====================================
+   REDUCED MOTION ACCESSIBILITY
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .suggestionsDropdown,
+  .suggestionSpinner {
+    animation: none;
+  }
+
+  .suggestionItem,
+  .suggestionItem::before,
+  .suggestionRight > svg,
+  .viewAllSuggestions {
+    transition: none;
+  }
+
+  .suggestionItem:hover .suggestionRight > svg,
+  .suggestionItem:focus-visible .suggestionRight > svg {
+    transform: none;
+  }
+}
+
+/* =====================================
+   PREMIUM SMOKED GLASS V2 — SCREEN ONLY
+===================================== */
+@media screen {
+  .page {
+    --search-glass: linear-gradient(145deg, rgba(255,255,255,.72), rgba(225,237,251,.28));
+    --search-edge: rgba(255,255,255,.88);
+    --search-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 10px 28px rgba(25,65,105,.09);
+    background: radial-gradient(ellipse at 95% 5%, rgba(99,159,224,.22), transparent 48%), radial-gradient(ellipse at 0% 65%, rgba(255,255,255,.8), transparent 55%), linear-gradient(135deg,#eaf1fa,#cbdcf0 58%,#e4edf8);
+  }
+  .hero, .searchPanel, .studentCard, .pagination {
+    background: var(--search-glass);
+    border-color: var(--search-edge);
+    box-shadow: var(--search-shadow);
+  }
+  .hero {
+    background: radial-gradient(ellipse at 95% 0%,rgba(98,160,231,.25),transparent 65%), linear-gradient(120deg,rgba(255,255,255,.8),rgba(195,218,246,.48));
+  }
+  .heroIcon, .emptyIcon, .studentAvatar, .suggestionAvatar .studentAvatar {
+    background: linear-gradient(145deg,rgba(255,255,255,.9),rgba(173,207,248,.7));
+    border: 1px solid rgba(255,255,255,.85);
+    box-shadow: inset 0 1px 0 #fff, 0 5px 15px rgba(30,89,150,.12);
+  }
+  .searchInput {
+    background: linear-gradient(180deg,rgba(210,228,247,.65),rgba(255,255,255,.85));
+    border-color: rgba(122,158,194,.38);
+    box-shadow: inset 0 2px 5px rgba(30,65,100,.06);
+  }
+  .searchInput::placeholder { color: #657b92; }
+  .searchIcon { color: #5c7895; }
+  .searchInput:focus {
+    background: rgba(255,255,255,.88);
+    box-shadow: 0 0 0 4px rgba(59,130,214,.14), inset 0 1px 4px rgba(30,65,100,.05);
+  }
+  .searchButton {
+    border-color: rgba(255,255,255,.28);
+    background: linear-gradient(180deg,rgba(255,255,255,.17),transparent 60%),linear-gradient(135deg,#2378dc,#1755ae);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.32),0 6px 18px rgba(23,85,174,.23);
+  }
+  .searchButton:hover:not(:disabled) {
+    background: linear-gradient(180deg,rgba(255,255,255,.18),transparent 65%),linear-gradient(135deg,#1b6dca,#12458f);
+  }
+  .clearButton, .searchHints span, .paginationActions button, .resultCount, .profileButton {
+    background: linear-gradient(145deg,rgba(255,255,255,.85),rgba(195,220,248,.55));
+    border-color: rgba(255,255,255,.85);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.9),0 3px 9px rgba(28,78,125,.07);
+  }
+  .clearButton:hover, .paginationActions button:hover:not(:disabled) { background: linear-gradient(145deg,#fff,#d5e7fa); }
+  .profileButton:hover { background: linear-gradient(135deg,#2478ce,#1755ae); border-color:#216bc5; color:#fff; }
+  .emptyState {
+    background: linear-gradient(145deg,rgba(255,255,255,.55),rgba(220,234,249,.3));
+    border-color: rgba(128,164,198,.55);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.85);
+  }
+  .studentCard {
+    background: radial-gradient(ellipse at 100% 0%,rgba(103,166,231,.13),transparent 65%),var(--search-glass);
+  }
+  .studentCard:hover {
+    border-color: rgba(255,255,255,1);
+    box-shadow: inset 0 1px 0 #fff,0 14px 32px rgba(25,65,105,.15);
+  }
+  .cardTop { border-bottom-color: rgba(123,157,192,.22); }
+  .emptyState p, .resultsHeader p, .studentIdentity p, .contactRow dt, .suggestionIdentity > span, .suggestionIdentity > small, .suggestionsState { color:#536f8b; }
+  .activeBadge, .suggestionActive { background:linear-gradient(145deg,#effcf4,#d0efdc); color:#176c40; box-shadow:inset 0 1px 0 #fff; }
+  .inactiveBadge, .suggestionInactive { background:linear-gradient(145deg,#f8fafc,#dce5ef); color:#50647a; box-shadow:inset 0 1px 0 #fff; }
+  .errorBox { background:linear-gradient(145deg,#fff8f9,#f8dce2); box-shadow:inset 0 1px 0 #fff; }
+  /* Keep the search panel free of backdrop filters and clipping.
+     Existing dropdown position, z-index and overflow rules stay intact. */
+  .suggestionsDropdown {
+    background: linear-gradient(145deg,rgba(249,252,255,.98),rgba(224,237,251,.97));
+    border-color: rgba(255,255,255,.95);
+    box-shadow: inset 0 1px 0 #fff,0 18px 45px rgba(20,46,78,.21),0 4px 12px rgba(20,46,78,.08);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+  }
+  .suggestionsHeader { background:linear-gradient(110deg,rgba(207,227,248,.65),rgba(255,255,255,.6)); border-bottom-color:rgba(145,175,205,.25); }
+  .suggestionItem { background:rgba(255,255,255,.35); border-bottom-color:rgba(145,175,205,.19); }
+  .suggestionItem:hover, .suggestionItem:focus-visible { background:linear-gradient(110deg,#dcecff,#f3f8ff); }
+  .viewAllSuggestions { background:linear-gradient(145deg,rgba(255,255,255,.8),rgba(190,217,248,.65)); border-top-color:rgba(145,175,205,.25); }
+  .viewAllSuggestions:hover { background:linear-gradient(145deg,#f5f9ff,#c9e0fa); }
+}

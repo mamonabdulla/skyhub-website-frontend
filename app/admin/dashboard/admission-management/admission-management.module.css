@@ -1,0 +1,1229 @@
+
+.page {
+  min-height: 100vh;
+  background: #f5f8fc;
+  color: #142c4d;
+  font-family: Arial, "Hind Siliguri", sans-serif;
+  padding: 34px 22px 70px;
+}
+
+.container {
+  max-width: 1330px;
+  margin: 0 auto;
+}
+
+/* HEADER */
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px 0 29px;
+}
+
+.header h1 {
+  font-size: clamp(27px, 3vw, 39px);
+  line-height: 1.15;
+  letter-spacing: -0.8px;
+  margin: 7px 0 10px;
+  color: #132a49;
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #ed8424;
+  font-weight: 800;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.subtitle,
+.description {
+  color: #69798e;
+  line-height: 1.7;
+  margin: 0;
+  font-size: 14px;
+}
+
+.backButton,
+.secondaryButton {
+  border: 1px solid #d9e2ec;
+  background: #fff;
+  color: #233c5d;
+  padding: 11px 17px;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.backButton:hover,
+.secondaryButton:hover {
+  background: #eff5ff;
+}
+
+/* TABS */
+
+.tabs {
+  display: flex;
+  gap: 10px;
+  border-bottom: 1px solid #dfe6ef;
+  margin-bottom: 23px;
+}
+
+.tabs button {
+  border: 0;
+  background: transparent;
+  color: #66778d;
+  padding: 14px 19px;
+  font-weight: 750;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  font-size: 14px;
+}
+
+.tabs button.activeTab {
+  border-color: #e87920;
+  color: #173e72;
+}
+
+/* LAYOUT */
+
+.registrationLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 310px;
+  gap: 22px;
+  align-items: start;
+}
+
+.card,
+.sideCard {
+  background: #fff;
+  border: 1px solid #e0e7f0;
+  border-radius: 17px;
+  padding: 27px;
+  box-shadow: 0 8px 30px rgba(26, 51, 83, 0.045);
+}
+
+.sectionHeading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 10px;
+}
+
+.sectionHeading h2 {
+  font-size: 22px;
+  margin: 6px 0;
+  color: #163557;
+  letter-spacing: -0.35px;
+}
+
+.smallTag {
+  color: #2f629c;
+  background: #eaf2ff;
+  border-radius: 100px;
+  padding: 7px 11px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+/* REGISTRATION FORM */
+
+.formGroupTitle {
+  font-size: 15px;
+  margin: 28px 0 15px;
+  color: #1a3f68;
+  border-bottom: 1px solid #e9eef4;
+  padding-bottom: 10px;
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px 18px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 750;
+  color: #334b6a;
+  min-width: 0;
+}
+
+.field span {
+  color: #e87720;
+}
+
+.field input,
+.field textarea,
+.field select {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #d9e2ee;
+  background: #fcfdff;
+  border-radius: 9px;
+  color: #173556;
+  font-size: 13px;
+  font-family: inherit;
+  padding: 12px;
+  outline: none;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.field input:focus,
+.field textarea:focus,
+.field select:focus {
+  border-color: #4183cb;
+  box-shadow: 0 0 0 3px rgba(65, 131, 203, 0.12);
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.formActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 27px;
+}
+
+.primaryButton,
+.approveButton {
+  background: linear-gradient(120deg, #17518f, #1a6db8);
+  border: 0;
+  color: white;
+  border-radius: 10px;
+  padding: 12px 19px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.primaryButton:hover {
+  filter: brightness(1.08);
+}
+
+.primaryButton:disabled,
+.approveButton:disabled,
+.secondaryButton:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* SIDE INFORMATION CARD */
+
+.sideCard {
+  background: linear-gradient(160deg, #163a66, #0e2849);
+  color: white;
+  border-color: #24476d;
+  position: sticky;
+  top: 24px;
+}
+
+.sideIcon {
+  height: 47px;
+  width: 47px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #4c7198;
+  border-radius: 14px;
+  color: #ffac5e;
+  font-size: 24px;
+}
+
+.sideCard h2 {
+  font-size: 21px;
+  margin: 17px 0 28px;
+}
+
+.step {
+  display: flex;
+  gap: 15px;
+  align-items: flex-start;
+  margin: 24px 0;
+}
+
+.step > b {
+  height: 32px;
+  width: 32px;
+  border-radius: 9px;
+  background: #244c78;
+  color: #ffab58;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  flex: none;
+}
+
+.step span {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.step strong {
+  font-size: 14px;
+}
+
+.step small {
+  color: #bbcee0;
+  line-height: 1.6;
+  font-size: 12px;
+}
+
+.sideNote {
+  font-size: 12px;
+  line-height: 1.7;
+  color: #b9cce1;
+  border-top: 1px solid #315279;
+  padding-top: 15px;
+  margin-top: 21px;
+}
+
+/* SUCCESS & ERROR */
+
+.successBox,
+.errorBox {
+  border: 1px solid #b9dec5;
+  background: #f0fbf3;
+  color: #176032;
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 14px 0;
+  line-height: 1.6;
+  font-size: 13px;
+}
+
+.successBox p {
+  margin: 4px 0;
+}
+
+.errorBox {
+  color: #a5303a;
+  background: #fff2f3;
+  border-color: #f1c4cb;
+}
+
+.textButton {
+  border: 0;
+  background: transparent;
+  padding: 5px 0;
+  text-decoration: underline;
+  cursor: pointer;
+  color: #136197;
+  font-weight: 800;
+}
+
+/* APPLICATION FILTERS */
+
+.filters {
+  display: grid;
+  grid-template-columns:
+    minmax(180px, 2fr)
+    minmax(150px, 1fr)
+    minmax(150px, 1fr);
+  gap: 14px;
+  margin: 23px 0;
+}
+
+.tableSummary {
+  color: #67788c;
+  font-size: 13px;
+  margin: 16px 0 10px;
+}
+
+/* APPLICATION TABLE */
+
+.tableScroll {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #e6edf4;
+  border-radius: 11px;
+}
+
+.table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 930px;
+  text-align: left;
+}
+
+.table thead {
+  background: #f3f7fc;
+}
+
+.table th {
+  font-size: 11px;
+  color: #6f8094;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 850;
+  padding: 15px 13px;
+  white-space: nowrap;
+}
+
+.table td {
+  padding: 16px 13px;
+  border-top: 1px solid #e9eef4;
+  color: #334966;
+  font-size: 12px;
+  vertical-align: middle;
+}
+
+.table td strong {
+  color: #173556;
+}
+
+.mono {
+  font-family:
+    ui-monospace,
+    SFMono-Regular,
+    Consolas,
+    monospace;
+  font-size: 11px;
+}
+
+.subline {
+  display: block;
+  margin-top: 5px;
+  color: #8492a4;
+}
+
+/* STATUS BADGES */
+
+.status {
+  display: inline-block;
+  padding: 7px 9px;
+  border-radius: 8px;
+  color: #86560c;
+  background: #fff2cf;
+  font-size: 10px;
+  font-weight: 850;
+  white-space: nowrap;
+}
+
+.statusApproved {
+  color: #197141;
+  background: #e7f8ed;
+}
+
+.statusRejected {
+  color: #a13b42;
+  background: #ffedf0;
+}
+
+.viewButton {
+  border: 1px solid #bfd4eb;
+  background: #f0f6ff;
+  color: #235d99;
+  border-radius: 8px;
+  padding: 8px 11px;
+  cursor: pointer;
+  font-weight: 800;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.viewButton:hover {
+  background: #e1eeff;
+}
+
+.empty {
+  text-align: center;
+  color: #8492a4 !important;
+  padding: 35px !important;
+}
+
+/* PAGINATION */
+
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #64758c;
+  font-size: 12px;
+  padding-top: 20px;
+}
+
+.pagination div {
+  display: flex;
+  gap: 8px;
+}
+
+.pagination button {
+  padding: 9px 14px;
+  border: 1px solid #dce5ef;
+  border-radius: 8px;
+  background: #fff;
+  color: #274363;
+  cursor: pointer;
+}
+
+.pagination button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* APPLICATION MODAL */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(13, 30, 51, 0.68);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.modal {
+  width: min(740px, 100%);
+  max-height: 92vh;
+  overflow-y: auto;
+  background: #fff;
+  border-radius: 17px;
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.22);
+}
+
+.modalHeader {
+  position: sticky;
+  top: 0;
+  background: white;
+  z-index: 2;
+  padding: 24px 28px;
+  border-bottom: 1px solid #e4ebf3;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.modalHeader h2 {
+  margin: 8px 0;
+  font-size: 23px;
+}
+
+.closeButton {
+  border: 0;
+  background: #eff3f8;
+  border-radius: 8px;
+  width: 36px;
+  height: 36px;
+  font-size: 25px;
+  color: #325575;
+  cursor: pointer;
+}
+
+.modalBody {
+  padding: 25px 28px 30px;
+}
+
+.detailsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.detail {
+  background: #f8fafc;
+  border: 1px solid #ebf0f5;
+  padding: 12px;
+  border-radius: 9px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.detail small {
+  display: block;
+  color: #75869b;
+  font-size: 11px;
+  margin-bottom: 7px;
+}
+
+.detail strong {
+  font-size: 12px;
+  font-weight: 750;
+}
+
+/* REVIEW PANEL */
+
+.previousNotes,
+.reviewForm,
+.approvalPanel {
+  border-top: 1px solid #e4eaf1;
+  margin-top: 20px;
+  padding-top: 20px;
+}
+
+.previousNotes p,
+.approvalPanel p {
+  color: #617289;
+  line-height: 1.65;
+  font-size: 13px;
+}
+
+.reviewForm h3,
+.approvalPanel h3 {
+  font-size: 16px;
+  margin: 0 0 15px;
+}
+
+.reviewForm {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.reviewForm .primaryButton {
+  align-self: flex-start;
+}
+
+.approveButton {
+  background: linear-gradient(110deg, #dd751c, #f09a3e);
+}
+
+/* ACCESS STATES */
+
+.center {
+  min-height: 80vh;
+  display: grid;
+  place-items: center;
+  background: #f5f8fc;
+  color: #516b89;
+}
+
+.denied {
+  text-align: center;
+  padding: 35px;
+  background: white;
+  border: 1px solid #e1e8ef;
+  border-radius: 14px;
+}
+
+.denied button {
+  background: #17518f;
+  color: white;
+  border: 0;
+  border-radius: 8px;
+  padding: 11px 19px;
+  cursor: pointer;
+}
+
+/* TABLET RESPONSIVE */
+
+@media (max-width: 940px) {
+  .registrationLayout {
+    grid-template-columns: 1fr;
+  }
+
+  .sideCard {
+    position: static;
+  }
+
+  .header {
+    align-items: flex-start;
+  }
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 650px) {
+  .page {
+    padding: 18px 12px 45px;
+  }
+
+  .header {
+    flex-direction: column;
+  }
+
+  .header h1 {
+    font-size: 28px;
+  }
+
+  .tabs button {
+    padding: 12px 9px;
+    font-size: 12px;
+  }
+
+  .card,
+  .sideCard {
+    padding: 18px;
+  }
+
+  .formGrid,
+  .filters,
+  .detailsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .formActions {
+    flex-wrap: wrap;
+  }
+
+  .modalHeader,
+  .modalBody {
+    padding: 18px;
+  }
+}
+
+/* =========================================
+   ADMISSION MANAGEMENT
+   FINAL ALIGNMENT & RESPONSIVE FIX
+========================================= */
+
+/* FIX INPUT WIDTH AND OVERFLOW */
+
+.page,
+.page * {
+  box-sizing: border-box;
+}
+
+.page {
+  width: 100%;
+  min-width: 0;
+  overflow-x: clip;
+}
+
+.container {
+  width: 100%;
+  max-width: 1330px;
+  margin-left: auto;
+  margin-right: auto;
+  min-width: 0;
+}
+
+/* HEADER */
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+
+.header > div:first-child {
+  flex: 1;
+  min-width: 0;
+}
+
+/* MAIN LAYOUT */
+
+.registrationLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 310px;
+  gap: 22px;
+  align-items: start;
+}
+
+.card,
+.sideCard {
+  min-width: 0;
+  width: 100%;
+}
+
+/* FORM GRID */
+
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 22px;
+  row-gap: 20px;
+  width: 100%;
+}
+
+/* FIELD WRAPPER */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+
+/* ALL FORM CONTROLS */
+
+.field input,
+.field select,
+.field textarea {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  height: 46px;
+  padding: 11px 14px;
+  margin: 0;
+  border: 1px solid #d9e2ee;
+  border-radius: 9px;
+  background: #fcfdff;
+  font-size: 13px;
+  line-height: 1.5;
+  box-sizing: border-box;
+}
+
+.field textarea {
+  height: auto;
+  min-height: 80px;
+  resize: vertical;
+}
+
+/* FULL WIDTH FIELDS */
+
+.wide {
+  grid-column: 1 / -1;
+  width: 100%;
+}
+
+/* SECTION SPACING */
+
+.formGroupTitle {
+  margin-top: 30px;
+  margin-bottom: 18px;
+}
+
+.sectionHeading {
+  align-items: center;
+}
+
+.description {
+  margin-bottom: 10px;
+}
+
+/* BUTTON ALIGNMENT */
+
+.formActions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+
+.formActions button {
+  min-height: 43px;
+}
+
+/* APPLICATION TABLE */
+
+.tableScroll {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 2fr)
+    minmax(0, 1fr)
+    minmax(0, 1fr);
+  gap: 16px;
+  align-items: end;
+}
+
+/* =========================================
+   SMALL DESKTOP / TABLET
+========================================= */
+
+@media (max-width: 1100px) {
+  .page {
+    padding: 28px 20px 55px;
+  }
+
+  .registrationLayout {
+    grid-template-columns: minmax(0, 1fr) 270px;
+    gap: 18px;
+  }
+
+  .card,
+  .sideCard {
+    padding: 22px;
+  }
+
+  .formGrid {
+    column-gap: 16px;
+    row-gap: 18px;
+  }
+}
+
+/* =========================================
+   TABLET PORTRAIT
+========================================= */
+
+@media (max-width: 900px) {
+  .page {
+    padding: 26px 18px 50px;
+  }
+
+  .registrationLayout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .sideCard {
+    position: static;
+    width: 100%;
+  }
+
+  .formGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .filters .field:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .header h1 {
+    font-size: 30px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .page {
+    padding: 18px 12px 40px;
+  }
+
+  .container {
+    width: 100%;
+  }
+
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 10px 0 22px;
+  }
+
+  .header h1 {
+    font-size: 26px;
+    line-height: 1.2;
+  }
+
+  .subtitle {
+    font-size: 13px;
+  }
+
+  .backButton {
+    align-self: flex-start;
+  }
+
+  /* TABS */
+
+  .tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    width: 100%;
+  }
+
+  .tabs button {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 6px;
+    font-size: 11px;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.4;
+  }
+
+  /* CARDS */
+
+  .registrationLayout {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .card,
+  .sideCard {
+    width: 100%;
+    padding: 18px 15px;
+    border-radius: 13px;
+  }
+
+  .sectionHeading {
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .sectionHeading h2 {
+    font-size: 20px;
+  }
+
+  .smallTag {
+    font-size: 10px;
+    padding: 6px 8px;
+    flex-shrink: 0;
+  }
+
+  /* ONE FIELD PER ROW */
+
+  .formGrid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 0;
+    row-gap: 17px;
+  }
+
+  .field,
+  .wide {
+    grid-column: 1 / -1;
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    max-width: 100%;
+    font-size: 14px;
+  }
+
+  .formGroupTitle {
+    font-size: 14px;
+    margin-top: 25px;
+    margin-bottom: 16px;
+  }
+
+  /* BUTTONS */
+
+  .formActions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 25px;
+  }
+
+  .formActions button {
+    width: 100%;
+    min-height: 45px;
+  }
+
+  /* FILTERS */
+
+  .filters {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .filters .field:first-child {
+    grid-column: 1;
+  }
+
+  /* PAGINATION */
+
+  .pagination {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  /* MODAL */
+
+  .overlay {
+    padding: 10px;
+  }
+
+  .modal {
+    width: 100%;
+    max-height: 94vh;
+    border-radius: 12px;
+  }
+
+  .modalHeader,
+  .modalBody {
+    padding: 17px 15px;
+  }
+
+  .detailsGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .reviewForm .primaryButton,
+  .approveButton {
+    width: 100%;
+  }
+}
+
+/* =========================================
+   EXTRA SMALL MOBILE
+========================================= */
+
+@media (max-width: 360px) {
+  .page {
+    padding: 12px 8px 30px;
+  }
+
+  .card,
+  .sideCard {
+    padding: 15px 12px;
+  }
+
+  .header h1 {
+    font-size: 23px;
+  }
+
+  .smallTag {
+    font-size: 9px;
+  }
+}
+
+/* SHARED ADMIN LAYOUT ALIGNMENT */
+.page {
+  min-height: calc(100vh - 83px);
+  padding: 28px 35px 40px;
+}
+.container {
+  max-width: 1480px;
+}
+.header {
+  padding: 0 0 23px;
+}
+.overlay {
+  z-index: 100;
+}
+@media (max-width: 1350px) {
+  .page { padding: 26px 26px 35px; }
+}
+@media (min-width: 901px) and (max-width: 1150px) {
+  .registrationLayout { grid-template-columns: minmax(0, 1fr); }
+  .sideCard { position: static; }
+}
+@media (max-width: 900px) {
+  .page { min-height: calc(100vh - 72px); padding: 24px 18px 35px; }
+}
+@media (max-width: 600px) {
+  .page { min-height: calc(100vh - 66px); padding: 18px 12px 30px; }
+  .header { padding: 0 0 18px; }
+}
+@media (max-width: 360px) {
+  .page { padding: 12px 8px 30px; }
+}
+
+/* =========================================
+   ADMISSION MANAGEMENT — SMOKED GLASS V2
+   Visual layer only; existing layout retained.
+========================================= */
+.page, .center {
+  --admission-glass: linear-gradient(145deg, rgba(255,255,255,.66), rgba(255,255,255,.25));
+  --admission-edge: rgba(255,255,255,.85);
+  --admission-depth: inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(16,45,82,.07), 0 8px 25px rgba(16,45,82,.12);
+  background: radial-gradient(ellipse at 8% 0%, rgba(255,255,255,.84), transparent 43%), radial-gradient(ellipse at 96% 15%, rgba(85,156,241,.25), transparent 48%), radial-gradient(ellipse at 20% 85%, rgba(23,104,212,.13), transparent 55%), linear-gradient(135deg,#eaf1fa,#cbdcf0 58%,#e4edf8);
+  background-attachment: fixed;
+}
+.header h1, .sectionHeading h2, .formGroupTitle { font-weight: 750; }
+.subtitle, .description, .tableSummary { color: #526b86; }
+.tabs { border-bottom-color: rgba(16,45,82,.14); }
+.tabs button {
+  background: linear-gradient(145deg,rgba(255,255,255,.52),rgba(255,255,255,.12));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.85), 0 3px 10px rgba(16,45,82,.07);
+  border-radius: 10px 10px 0 0;
+  color: #526b86;
+  transition: background .2s ease, box-shadow .2s ease;
+}
+.tabs button:hover { background: rgba(255,255,255,.7); }
+.tabs button.activeTab {
+  background: linear-gradient(145deg,rgba(255,255,255,.85),rgba(255,255,255,.38));
+  border-color: #e87920;
+  color: #173e72;
+  box-shadow: inset 0 1px 0 #fff, 0 4px 14px rgba(16,45,82,.12);
+}
+.card, .denied {
+  background: var(--admission-glass);
+  border-color: var(--admission-edge);
+  box-shadow: var(--admission-depth);
+}
+.smallTag {
+  background: linear-gradient(145deg,rgba(255,255,255,.8),rgba(220,234,255,.55));
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.8), 0 3px 9px rgba(16,45,82,.08);
+}
+.formGroupTitle { border-bottom-color: rgba(16,45,82,.14); }
+.field input, .field select, .field textarea {
+  background: linear-gradient(145deg,rgba(255,255,255,.78),rgba(255,255,255,.38));
+  border-color: rgba(133,160,192,.40);
+  box-shadow: inset 0 1px 3px rgba(16,45,82,.065), 0 1px 0 rgba(255,255,255,.8);
+  color: #173556;
+}
+.field input::placeholder, .field textarea::placeholder { color: #64778c; opacity: 1; }
+.field select option { background: #f4f8fd; color: #173556; }
+.field input:focus, .field select:focus, .field textarea:focus {
+  background: rgba(255,255,255,.88);
+  border-color: #4183cb;
+  box-shadow: inset 0 1px 2px rgba(16,45,82,.05), 0 0 0 3px rgba(65,131,203,.18);
+}
+.backButton, .secondaryButton, .viewButton, .pagination button, .closeButton {
+  background: linear-gradient(145deg,rgba(255,255,255,.83),rgba(255,255,255,.28));
+  border-color: rgba(255,255,255,.85);
+  box-shadow: inset 0 1px 0 #fff, 0 4px 12px rgba(16,45,82,.10);
+  transition: background .2s ease, box-shadow .2s ease;
+}
+.backButton:hover, .secondaryButton:hover:not(:disabled), .viewButton:hover, .pagination button:hover:not(:disabled), .closeButton:hover:not(:disabled) { background: rgba(255,255,255,.9); }
+.primaryButton, .denied button {
+  background: linear-gradient(155deg,rgba(255,255,255,.18),transparent 60%), linear-gradient(120deg,#17518f,#1a6db8);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.38), inset 0 -1px 0 rgba(7,30,56,.2), 0 5px 15px rgba(23,81,143,.22);
+}
+.approveButton {
+  background: linear-gradient(155deg,rgba(255,255,255,.2),transparent 60%), linear-gradient(110deg,#dd751c,#f09a3e);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.48), 0 5px 15px rgba(221,117,28,.18);
+}
+.sideCard {
+  background: radial-gradient(ellipse at 5% 0%,rgba(141,194,255,.25),transparent 55%), radial-gradient(ellipse at 100% 90%,rgba(39,105,173,.30),transparent 55%), linear-gradient(155deg,rgba(22,58,102,.96),rgba(14,40,73,.92));
+  border-color: rgba(185,213,243,.48);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.26), inset 0 -8px 22px rgba(7,30,56,.16), 0 12px 29px rgba(10,39,74,.24);
+}
+.sideIcon, .step > b {
+  background: linear-gradient(145deg,rgba(255,255,255,.15),rgba(255,255,255,.045));
+  border-color: rgba(205,230,255,.28);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.12), inset 0 1px 0 rgba(255,255,255,.16), 0 4px 10px rgba(7,30,56,.15);
+}
+.sideNote { border-top-color: rgba(205,230,255,.20); }
+.tableScroll { background: rgba(255,255,255,.25); border-color: rgba(255,255,255,.85); box-shadow: inset 0 1px 0 #fff; }
+.table thead { background: rgba(16,45,82,.065); }
+.table th { color: #526b86; }
+.table td { border-top-color: rgba(16,45,82,.11); }
+.table tbody tr:hover { background: rgba(255,255,255,.45); }
+.subline { color: #526b86; }
+.status, .successBox, .errorBox { background-image: linear-gradient(145deg,rgba(255,255,255,.42),transparent); box-shadow: inset 0 1px 0 rgba(255,255,255,.8); }
+.overlay { background: rgba(13,30,51,.62); }
+.modal {
+  background: linear-gradient(145deg,#f1f6fd,#dce8f6);
+  border: 1px solid rgba(255,255,255,.9);
+  box-shadow: inset 0 1px 0 #fff, 0 25px 80px rgba(7,30,56,.32);
+}
+.modalHeader { background: rgba(239,246,255,.96); border-bottom-color: rgba(16,45,82,.13); box-shadow: 0 4px 15px rgba(16,45,82,.07); }
+.detail { background: var(--admission-glass); border-color: var(--admission-edge); box-shadow: inset 0 1px 0 #fff, 0 3px 9px rgba(16,45,82,.06); }
+.detail small { color: #526b86; }
+.previousNotes, .reviewForm, .approvalPanel { border-top-color: rgba(16,45,82,.14); }
+.page button:focus-visible, .center button:focus-visible { outline: 3px solid #6fb5ff; outline-offset: 3px; }
+@supports ((backdrop-filter: blur(12px)) or (-webkit-backdrop-filter: blur(12px))) {
+  .card, .sideCard { -webkit-backdrop-filter: blur(12px) saturate(115%); backdrop-filter: blur(12px) saturate(115%); }
+  .overlay { -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .modalHeader { background: rgba(239,246,255,.88); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+}
+@media (max-width: 900px) { .page, .center { background-attachment: scroll; } }
+@media (prefers-reduced-motion: reduce) { .page *, .center * { transition-duration: .01ms !important; animation-duration: .01ms !important; } }

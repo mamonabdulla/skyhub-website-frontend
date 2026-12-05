@@ -1,0 +1,674 @@
+
+/* ======================================
+   STUDENT ATTENDANCE
+   PREMIUM SMOKED GLASS V2
+====================================== */
+
+.root,
+.root * {
+  box-sizing: border-box;
+}
+
+.root {
+  width: 100%;
+  min-width: 0;
+  color: #234669;
+  font-family: Arial, "Hind Siliguri", sans-serif;
+
+  --glass-surface: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.75),
+    rgba(223, 236, 250, 0.35)
+  );
+
+  --glass-border: rgba(255, 255, 255, 0.85);
+
+  --glass-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 7px 20px rgba(25, 65, 105, 0.07);
+}
+
+/* ======================================
+   HEADER
+====================================== */
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 23px;
+}
+
+.header h3 {
+  color: #163e67;
+  font-size: 19px;
+  margin: 0 0 7px;
+}
+
+.header p {
+  margin: 0;
+  color: #607b95;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.refreshButton {
+  flex-shrink: 0;
+  padding: 10px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 8px;
+
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.85),
+    rgba(201, 222, 245, 0.55)
+  );
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 4px 12px rgba(29, 72, 115, 0.08);
+
+  color: #2366a2;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.refreshButton:hover:not(:disabled) {
+  background: linear-gradient(
+    145deg,
+    #ffffff,
+    rgba(185, 216, 248, 0.75)
+  );
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 5px 15px rgba(29, 72, 115, 0.12);
+}
+
+.refreshButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ======================================
+   COURSE / BATCH FILTERS
+====================================== */
+
+.filters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 23px;
+}
+
+.filters label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  color: #42617e;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.filters select {
+  width: 100%;
+  min-width: 0;
+  height: 43px;
+  padding: 0 12px;
+
+  background: linear-gradient(
+    180deg,
+    rgba(221, 234, 248, 0.55),
+    rgba(255, 255, 255, 0.85)
+  );
+
+  color: #294e73;
+  border: 1px solid rgba(143, 175, 207, 0.38);
+  border-radius: 8px;
+  font-size: 12px;
+  font-family: inherit;
+  outline: none;
+
+  box-shadow:
+    inset 0 2px 5px rgba(30, 65, 100, 0.045),
+    0 1px 0 rgba(255, 255, 255, 0.8);
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.filters select option {
+  background: #f5f9ff;
+  color: #234565;
+}
+
+.filters select:focus {
+  border-color: #3083c7;
+
+  box-shadow:
+    0 0 0 3px rgba(48, 131, 199, 0.12),
+    inset 0 1px 4px rgba(30, 65, 100, 0.045);
+}
+
+/* ======================================
+   ATTENDANCE SUMMARY
+====================================== */
+
+.summaryGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.summaryCard {
+  min-width: 0;
+  padding: 17px;
+
+  background:
+    radial-gradient(
+      ellipse at 100% 0%,
+      rgba(103, 166, 231, 0.16),
+      transparent 65%
+    ),
+    var(--glass-surface);
+
+  border: 1px solid var(--glass-border);
+  border-radius: 11px;
+
+  box-shadow: var(--glass-shadow);
+
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+
+  transition:
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.summaryCard:hover {
+  border-color: rgba(255, 255, 255, 1);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 9px 24px rgba(25, 65, 105, 0.12);
+}
+
+/* Attendance Percentage Highlight */
+
+.summaryCard:first-child {
+  background:
+    radial-gradient(
+      ellipse at 90% 0%,
+      rgba(90, 166, 243, 0.26),
+      transparent 70%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(238, 248, 255, 0.95),
+      rgba(180, 213, 248, 0.6)
+    );
+
+  border-color: rgba(166, 205, 245, 0.85);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 7px 20px rgba(36, 111, 184, 0.1);
+}
+
+.summaryCard span {
+  display: block;
+  color: #526f8c;
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.summaryCard strong {
+  display: block;
+  color: #174b7b;
+  font-size: 27px;
+  line-height: 1.2;
+  margin-bottom: 7px;
+
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.summaryCard .percentage {
+  color: #116ba9;
+}
+
+.summaryCard small {
+  color: #617e99;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* ======================================
+   ATTENDANCE HISTORY
+====================================== */
+
+.historyHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.historyHeader h4 {
+  margin: 0;
+  color: #193e65;
+  font-size: 16px;
+}
+
+.historyHeader span {
+  padding: 7px 11px;
+  border-radius: 7px;
+
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.8),
+    rgba(207, 226, 247, 0.65)
+  );
+
+  border: 1px solid rgba(255, 255, 255, 0.85);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+
+  color: #496984;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* ======================================
+   ATTENDANCE TABLE
+====================================== */
+
+.tableWrap {
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 10px;
+
+  background: rgba(255, 255, 255, 0.28);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 5px 18px rgba(25, 65, 105, 0.055);
+
+  scrollbar-width: thin;
+  scrollbar-color: #a9bfd7 transparent;
+}
+
+.table {
+  width: 100%;
+  min-width: 660px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.table thead {
+  background: linear-gradient(
+    180deg,
+    rgba(226, 239, 252, 0.9),
+    rgba(205, 224, 245, 0.6)
+  );
+}
+
+.table th {
+  padding: 14px 12px;
+  color: #4e6c88;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+.table td {
+  padding: 14px 12px;
+  color: #496580;
+  font-size: 12px;
+  line-height: 1.6;
+  vertical-align: middle;
+
+  border-top: 1px solid rgba(145, 175, 205, 0.19);
+}
+
+.table td strong {
+  color: #264d73;
+}
+
+.table tbody tr {
+  background: rgba(255, 255, 255, 0.15);
+  transition: background 0.2s ease;
+}
+
+.table tbody tr:hover {
+  background: rgba(219, 236, 253, 0.55);
+}
+
+.subline {
+  display: block;
+  margin-top: 4px;
+  color: #617e99;
+  font-size: 11px;
+}
+
+.empty {
+  text-align: center;
+  padding: 30px 15px !important;
+  color: #617e99 !important;
+}
+
+/* ======================================
+   ATTENDANCE STATUS
+====================================== */
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 10px;
+  border-radius: 7px;
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 2px 5px rgba(30, 65, 100, 0.04);
+}
+
+/* PRESENT */
+
+.present {
+  background: linear-gradient(
+    145deg,
+    #effcf4,
+    rgba(190, 235, 207, 0.7)
+  );
+
+  color: #207345;
+  border: 1px solid rgba(135, 204, 162, 0.4);
+}
+
+/* ABSENT */
+
+.absent {
+  background: linear-gradient(
+    145deg,
+    #fff5f6,
+    rgba(249, 202, 210, 0.7)
+  );
+
+  color: #a33d48;
+  border: 1px solid rgba(229, 159, 170, 0.4);
+}
+
+/* LATE */
+
+.late {
+  background: linear-gradient(
+    145deg,
+    #fff9ee,
+    rgba(247, 222, 178, 0.7)
+  );
+
+  color: #94651b;
+  border: 1px solid rgba(226, 190, 128, 0.4);
+}
+
+/* EXCUSED */
+
+.excused {
+  background: linear-gradient(
+    145deg,
+    #f5f7ff,
+    rgba(201, 213, 250, 0.7)
+  );
+
+  color: #465fa2;
+  border: 1px solid rgba(156, 176, 234, 0.4);
+}
+
+/* ======================================
+   NOTE / NAVIGATION
+====================================== */
+
+.notice {
+  margin-top: 20px;
+  padding: 14px 16px;
+
+  background: linear-gradient(
+    110deg,
+    rgba(207, 227, 249, 0.65),
+    rgba(255, 255, 255, 0.35)
+  );
+
+  border-left: 3px solid #3286c7;
+  border-radius: 5px;
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.notice strong {
+  display: block;
+  color: #27649a;
+  font-size: 12px;
+  margin-bottom: 5px;
+}
+
+.notice p {
+  margin: 0;
+  color: #526f8b;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+/* ======================================
+   MANAGE ATTENDANCE BUTTON
+====================================== */
+
+.manageLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 20px;
+  padding: 11px 15px;
+  border-radius: 8px;
+
+  border: 1px solid rgba(25, 105, 171, 0.7);
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.17),
+      transparent 60%
+    ),
+    linear-gradient(
+      135deg,
+      #247cbd,
+      #15558e
+    );
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 5px 15px rgba(20, 82, 138, 0.17);
+
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+
+  transition:
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.manageLink:hover {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.2),
+      transparent 65%
+    ),
+    linear-gradient(
+      135deg,
+      #247fca,
+      #104d83
+    );
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 7px 19px rgba(20, 82, 138, 0.23);
+
+  color: #ffffff;
+}
+
+/* ======================================
+   LOADING / ERROR
+====================================== */
+
+.loading {
+  padding: 32px 16px;
+  text-align: center;
+  color: #587994;
+  font-size: 13px;
+}
+
+.error {
+  padding: 14px;
+  margin-bottom: 16px;
+
+  background: linear-gradient(
+    145deg,
+    rgba(255, 248, 249, 0.95),
+    rgba(249, 219, 225, 0.65)
+  );
+
+  border: 1px solid rgba(224, 164, 176, 0.6);
+  border-radius: 8px;
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+
+  color: #ac4153;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.error p {
+  margin: 0 0 12px;
+}
+
+.error button {
+  padding: 9px 13px;
+
+  background: linear-gradient(
+    145deg,
+    #ffffff,
+    rgba(250, 225, 230, 0.8)
+  );
+
+  border: 1px solid #e5bcc5;
+  border-radius: 7px;
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+
+  color: #9e384b;
+  font-weight: 700;
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.error button:hover:not(:disabled) {
+  background: #fff0f3;
+
+  box-shadow:
+    0 4px 10px rgba(158, 56, 75, 0.09);
+}
+
+/* ======================================
+   KEYBOARD ACCESSIBILITY
+====================================== */
+
+.root button:focus-visible,
+.root select:focus-visible,
+.root a:focus-visible {
+  outline: 2px solid #3487ca;
+  outline-offset: 3px;
+}
+
+/* ======================================
+   RESPONSIVE
+====================================== */
+
+@media (max-width: 720px) {
+  .summaryGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .summaryCard {
+    padding: 14px;
+  }
+
+  .summaryCard strong {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .header {
+    flex-direction: column;
+  }
+
+  .filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .summaryGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .summaryCard {
+    padding: 12px;
+  }
+
+  .summaryCard strong {
+    font-size: 22px;
+  }
+}
+
+/* ======================================
+   REDUCED MOTION
+====================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .root,
+  .root * {
+    transition: none !important;
+  }
+}

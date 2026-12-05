@@ -1,0 +1,1184 @@
+/* =========================================
+   SKYHUB INTERACTIVE ALERT DETAILS
+   PREMIUM RESPONSIVE MODAL
+========================================= */
+
+.dialog {
+  width: min(900px, calc(100% - 40px));
+  max-width: 900px;
+  max-height: 88dvh;
+
+  margin: auto;
+  padding: 0;
+
+  border: 1px solid #e3eaf3;
+  border-radius: 20px;
+
+  background: #ffffff;
+  color: #102d52;
+
+  font-family: Arial, Helvetica, sans-serif;
+
+  box-shadow:
+    0 30px 100px rgba(8, 30, 58, 0.25);
+
+  overflow: hidden;
+}
+
+.dialog[open] {
+  display: flex;
+  flex-direction: column;
+
+  animation: modalEnter 0.22s ease-out;
+}
+
+.dialog,
+.dialog * {
+  box-sizing: border-box;
+}
+
+.dialog::backdrop {
+  background: rgba(5, 22, 44, 0.62);
+  backdrop-filter: blur(4px);
+}
+
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =========================================
+   CLICKABLE DASHBOARD ALERT
+========================================= */
+
+.alertButton {
+  width: 100%;
+
+  font-family: inherit;
+  text-align: left;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.alertButton:hover {
+  background: #f0f5ff;
+  border-color: #c8daf2;
+
+  transform: translateY(-1px);
+}
+
+.alertButton:active {
+  transform: translateY(0);
+}
+
+.alertButton:focus-visible {
+  outline: 3px solid #8ac0ff;
+  outline-offset: 3px;
+}
+
+.alertArrow {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+
+  color: #8da2bc;
+
+  transition:
+    transform 0.2s ease,
+    color 0.2s ease;
+}
+
+.alertButton:hover .alertArrow {
+  color: #1768d4;
+  transform: translateX(2px);
+}
+
+/* =========================================
+   MODAL HEADER
+========================================= */
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-shrink: 0;
+
+  gap: 20px;
+
+  padding: 27px 28px;
+
+  border-bottom: 1px solid #e7edf5;
+
+  background:
+    linear-gradient(
+      120deg,
+      #f5f8fd,
+      #ffffff
+    );
+}
+
+.headerIdentity {
+  display: flex;
+  align-items: center;
+
+  gap: 15px;
+
+  min-width: 0;
+}
+
+.headerIdentity > div:last-child {
+  min-width: 0;
+}
+
+.headerIcon {
+  width: 56px;
+  height: 56px;
+
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 15px;
+
+  background: #fff0d9;
+  color: #be832c;
+}
+
+.header[data-type="accounts-with-due"] .headerIcon {
+  background: #ffebef;
+  color: #cf5367;
+}
+
+.eyebrow {
+  display: block;
+
+  margin-bottom: 8px;
+
+  color: #1768d4;
+
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+
+.header h2 {
+  margin: 0;
+
+  color: #102d52;
+
+  font-size: clamp(18px, 2vw, 25px);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  line-height: 1.4;
+}
+
+.header p {
+  margin: 7px 0 0;
+
+  color: #7c8fa6;
+
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.closeButton {
+  width: 35px;
+  height: 35px;
+
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid #e2eaf3;
+  border-radius: 9px;
+
+  background: #ffffff;
+  color: #69819e;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.closeButton:hover {
+  background: #ffedf0;
+  color: #cf5367;
+}
+
+/* =========================================
+   SCROLLABLE CONTENT
+========================================= */
+
+.body {
+  flex: 1 1 auto;
+  min-height: 0;
+
+  padding: 25px 28px;
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  scrollbar-width: thin;
+  scrollbar-color: #cbd8e8 transparent;
+}
+
+/* =========================================
+   SUMMARY CARDS
+========================================= */
+
+.summaryGrid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 14px;
+
+  margin-bottom: 23px;
+}
+
+.summaryGrid[data-type="pending-admissions"] {
+  grid-template-columns: 1fr;
+}
+
+.summaryCard {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+
+  padding: 21px;
+
+  background: #f0f5fc;
+  border: 1px solid #e1eaf6;
+  border-radius: 13px;
+}
+
+.summaryCard > span {
+  color: #6b819c;
+
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.summaryCard > strong {
+  color: #102d52;
+
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 800;
+  letter-spacing: -0.7px;
+
+  overflow-wrap: anywhere;
+}
+
+.summaryCard > small {
+  color: #8b9db4;
+
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.dueSummary {
+  background: #fff3f4;
+  border-color: #f4dfe3;
+}
+
+.dueSummary > span,
+.dueSummary > strong {
+  color: #c94d60;
+}
+
+.dueSummary > small {
+  color: #b77c86;
+}
+
+/* =========================================
+   SEARCH
+========================================= */
+
+.searchRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 15px;
+
+  margin-bottom: 20px;
+}
+
+.searchBox {
+  display: flex;
+  align-items: center;
+
+  flex: 1;
+  min-width: 0;
+
+  gap: 10px;
+
+  padding: 11px 14px;
+
+  background: #f8fafd;
+  border: 1px solid #e2e9f3;
+  border-radius: 10px;
+
+  color: #8ca0b9;
+}
+
+.searchBox:focus-within {
+  border-color: #7fb1ef;
+
+  box-shadow:
+    0 0 0 3px rgba(23, 104, 212, 0.08);
+}
+
+.searchBox svg {
+  flex-shrink: 0;
+}
+
+.searchBox input {
+  width: 100%;
+  min-width: 0;
+
+  padding: 3px 0;
+
+  outline: none;
+  border: none;
+
+  background: transparent;
+  color: #23466b;
+
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.searchBox input::placeholder {
+  color: #96a6b9;
+}
+
+.resultCount {
+  flex-shrink: 0;
+
+  color: #8295ac;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* =========================================
+   ADMISSION TABLE
+========================================= */
+
+.tableWrap {
+  width: 100%;
+
+  overflow-x: auto;
+
+  border: 1px solid #e4ebf4;
+  border-radius: 12px;
+}
+
+.table {
+  width: 100%;
+
+  border-collapse: collapse;
+
+  text-align: left;
+
+  color: #57708c;
+
+  font-size: 12px;
+}
+
+.table thead {
+  background: #f3f7fc;
+}
+
+.table th {
+  padding: 15px 14px;
+
+  color: #6c839e;
+
+  font-size: 10px;
+  font-weight: 800;
+
+  white-space: nowrap;
+
+  border-bottom: 1px solid #e4ebf4;
+}
+
+.table td {
+  padding: 17px 14px;
+
+  vertical-align: middle;
+
+  line-height: 1.6;
+
+  border-bottom: 1px solid #edf1f7;
+}
+
+.table td:nth-child(3),
+.table td:nth-child(4) {
+  white-space: nowrap;
+}
+
+.table tr:last-child td {
+  border-bottom: 0;
+}
+
+.table tbody tr:hover {
+  background: #f9fbfe;
+}
+
+/* =========================================
+   STUDENT IDENTITY
+========================================= */
+
+.person {
+  display: flex;
+  align-items: center;
+
+  gap: 11px;
+  min-width: 0;
+}
+
+.avatar {
+  width: 42px;
+  height: 42px;
+
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 11px;
+
+  background: #eaf3ff;
+  color: #1768d4;
+
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.person > div:last-child {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+  gap: 6px;
+}
+
+.person strong {
+  color: #193b62;
+
+  font-size: 12px;
+  font-weight: 800;
+
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.person small {
+  color: #879ab0;
+
+  font-size: 10px;
+
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.pendingStatus {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 6px;
+
+  padding: 6px 9px;
+
+  border-radius: 6px;
+
+  color: #b87e28;
+  background: #fff2dd;
+
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.pendingStatus i {
+  width: 6px;
+  height: 6px;
+
+  flex-shrink: 0;
+
+  background: currentColor;
+  border-radius: 50%;
+}
+
+/* =========================================
+   OUTSTANDING FEE CARDS
+========================================= */
+
+.dueList {
+  display: flex;
+  flex-direction: column;
+
+  gap: 15px;
+}
+
+.dueCard {
+  min-width: 0;
+
+  padding: 20px;
+
+  background: #ffffff;
+
+  border: 1px solid #e3eaf4;
+  border-radius: 13px;
+
+  box-shadow:
+    0 4px 15px rgba(16, 45, 82, 0.025);
+}
+
+.dueCardHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 15px;
+
+  padding-bottom: 17px;
+
+  border-bottom: 1px solid #edf1f6;
+}
+
+.dueAmount {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+
+  max-width: 45%;
+
+  gap: 7px;
+}
+
+.dueAmount > small {
+  color: #b77c86;
+
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.dueAmount > strong {
+  color: #cf5367;
+
+  font-size: clamp(17px, 2vw, 25px);
+  font-weight: 800;
+
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.courseInfo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  margin: 17px 0;
+}
+
+.courseInfo > div {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+  gap: 6px;
+}
+
+.courseInfo strong {
+  color: #23476e;
+
+  font-size: 12px;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+.courseInfo small {
+  color: #8295ac;
+
+  font-size: 10px;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+.enrollmentStatus {
+  display: inline-flex;
+
+  flex-shrink: 0;
+
+  padding: 6px 9px;
+
+  border-radius: 6px;
+
+  background: #edf3fc;
+  color: #5278a5;
+
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* =========================================
+   FINANCIAL BREAKDOWN
+========================================= */
+
+.feeGrid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 12px;
+
+  padding: 16px;
+
+  background: #f6f8fc;
+
+  border: 1px solid #eaf0f6;
+  border-radius: 10px;
+}
+
+.feeGrid > div {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+
+  padding: 5px;
+}
+
+.feeGrid small {
+  color: #8396ad;
+  font-size: 10px;
+}
+
+.feeGrid strong {
+  color: #23476e;
+
+  font-size: 14px;
+  font-weight: 800;
+
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   LOADING & EMPTY STATE
+========================================= */
+
+.state {
+  min-height: 200px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 13px;
+
+  padding: 25px;
+
+  text-align: center;
+}
+
+.state > strong {
+  color: #23476e;
+  font-size: 14px;
+}
+
+.state p {
+  margin: 0;
+
+  color: #879ab1;
+
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.spinner {
+  width: 35px;
+  height: 35px;
+
+  border: 3px solid #e3edf9;
+  border-top-color: #1768d4;
+  border-radius: 50%;
+
+  animation: alertSpin 0.8s linear infinite;
+}
+
+@keyframes alertSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.emptyIcon {
+  width: 57px;
+  height: 57px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 50%;
+
+  background: #e8f7ef;
+  color: #13936c;
+}
+
+/* =========================================
+   ERROR STATE
+========================================= */
+
+.errorState {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  gap: 12px;
+
+  padding: 22px;
+
+  background: #fff4f5;
+
+  border: 1px solid #f3dce0;
+  border-radius: 12px;
+
+  color: #c54d60;
+}
+
+.errorState strong {
+  font-size: 14px;
+}
+
+.errorState p {
+  margin: 0;
+
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* =========================================
+   MODAL FOOTER
+========================================= */
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  flex-shrink: 0;
+
+  gap: 15px;
+
+  padding: 17px 28px;
+
+  background: #f9fbfe;
+
+  border-top: 1px solid #e7edf5;
+}
+
+.footer > span {
+  color: #8c9eb4;
+
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.footerActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 9px;
+}
+
+.primaryButton,
+.secondaryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 38px;
+
+  padding: 10px 14px;
+
+  border-radius: 8px;
+
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+
+  text-decoration: none;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.primaryButton {
+  background: #1768d4;
+  border: 1px solid #1768d4;
+  color: #ffffff;
+}
+
+.primaryButton:hover {
+  background: #1158b7;
+  border-color: #1158b7;
+}
+
+.secondaryButton {
+  background: #ffffff;
+  border: 1px solid #dce5f0;
+  color: #56708e;
+}
+
+.secondaryButton:hover {
+  background: #edf3fc;
+  border-color: #c8d9ee;
+}
+
+.dialog button:focus-visible,
+.dialog a:focus-visible {
+  outline: 3px solid #8ac0ff;
+  outline-offset: 3px;
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+  .dialog {
+    width: calc(100% - 22px);
+    max-height: 92dvh;
+
+    border-radius: 15px;
+  }
+
+  .header {
+    padding: 19px 15px;
+    gap: 10px;
+  }
+
+  .headerIdentity {
+    gap: 11px;
+  }
+
+  .headerIcon {
+    width: 42px;
+    height: 42px;
+
+    border-radius: 11px;
+  }
+
+  .headerIcon svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .header h2 {
+    font-size: 17px;
+  }
+
+  .header p {
+    font-size: 10px;
+  }
+
+  .eyebrow {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .closeButton {
+    width: 30px;
+    height: 30px;
+  }
+
+  .body {
+    padding: 17px 15px;
+  }
+
+  .summaryGrid {
+    gap: 10px;
+
+    margin-bottom: 17px;
+  }
+
+  .summaryCard {
+    padding: 14px;
+  }
+
+  .summaryCard > strong {
+    font-size: 22px;
+  }
+
+  .summaryCard > span {
+    font-size: 10px;
+  }
+
+  .summaryCard > small {
+    font-size: 9px;
+  }
+
+  .searchRow {
+    flex-direction: column;
+    align-items: stretch;
+
+    gap: 10px;
+  }
+
+  .resultCount {
+    text-align: right;
+  }
+
+  .table {
+    min-width: 590px;
+  }
+
+  .table th,
+  .table td {
+    padding: 12px;
+  }
+
+  .dueCard {
+    padding: 15px;
+  }
+
+  .avatar {
+    width: 35px;
+    height: 35px;
+
+    font-size: 10px;
+  }
+
+  .person {
+    gap: 8px;
+  }
+
+  .person strong {
+    font-size: 11px;
+  }
+
+  .person small {
+    font-size: 9px;
+  }
+
+  .dueAmount > strong {
+    font-size: 18px;
+  }
+
+  .feeGrid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .feeGrid strong {
+    font-size: 12px;
+  }
+
+  .footer {
+    flex-direction: column;
+    align-items: stretch;
+
+    padding: 13px 15px;
+  }
+
+  .footer > span {
+    text-align: center;
+    font-size: 9px;
+  }
+
+  .footerActions {
+    justify-content: flex-end;
+  }
+}
+
+@media (max-width: 360px) {
+  .summaryGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .dueCardHeader {
+    flex-wrap: wrap;
+  }
+
+  .dueAmount {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dialog[open],
+  .spinner {
+    animation: none;
+  }
+
+  .alertButton,
+  .alertArrow,
+  .closeButton {
+    transition: none;
+  }
+}
+/* =========================================
+   SKYHUB — PREMIUM SMOKED GLASS V2
+   Screen-only visual enhancements
+========================================= */
+@media screen {
+  .dialog {
+    --alert-glass: linear-gradient(145deg, rgba(255,255,255,.78), rgba(218,233,250,.44));
+    --alert-edge: rgba(255,255,255,.88);
+    --alert-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 7px 22px rgba(25,65,105,.08);
+    border-color: rgba(255,255,255,.85);
+    background:
+      radial-gradient(ellipse at 95% 0%, rgba(116,177,239,.28), transparent 50%),
+      radial-gradient(ellipse at 0% 100%, rgba(140,180,226,.19), transparent 55%),
+      linear-gradient(145deg, #f1f6fd, #dce9f8 58%, #eaf2fc);
+    box-shadow: inset 0 1px 0 #fff, 0 30px 100px rgba(8,30,58,.32), 0 0 0 1px rgba(100,144,190,.18);
+  }
+  .dialog::backdrop {
+    background: rgba(5,22,44,.64);
+    -webkit-backdrop-filter: blur(7px);
+    backdrop-filter: blur(7px);
+  }
+  .alertButton:hover {
+    background: linear-gradient(135deg, rgba(255,255,255,.76), rgba(190,219,250,.65));
+    border-color: rgba(144,181,225,.72);
+  }
+  .header, .footer {
+    background: linear-gradient(115deg, rgba(255,255,255,.75), rgba(207,226,247,.44));
+    border-color: rgba(132,165,199,.24);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.85);
+  }
+  .header p, .footer > span { color: #526e8b; }
+  .headerIcon {
+    background: linear-gradient(145deg, #fff8e9, #f3dbad);
+    color: #91601b;
+    box-shadow: inset 0 1px 0 #fff, 0 5px 14px rgba(150,105,38,.12);
+  }
+  .header[data-type="accounts-with-due"] .headerIcon {
+    background: linear-gradient(145deg, #fff5f7, #f3ccd6);
+    color: #b23c54;
+    box-shadow: inset 0 1px 0 #fff, 0 5px 14px rgba(160,62,83,.12);
+  }
+  .closeButton, .secondaryButton {
+    background: linear-gradient(145deg, rgba(255,255,255,.9), rgba(203,223,246,.65));
+    border-color: rgba(255,255,255,.9);
+    box-shadow: inset 0 1px 0 #fff, 0 3px 10px rgba(25,65,105,.07);
+    color: #405e7e;
+  }
+  .closeButton:hover {
+    background: linear-gradient(145deg, #fff7f8, #f6d8df);
+    color: #b23c54;
+  }
+  .summaryCard, .dueCard {
+    background: radial-gradient(ellipse at 100% 0%, rgba(103,166,231,.17), transparent 65%), var(--alert-glass);
+    border-color: var(--alert-edge);
+    box-shadow: var(--alert-shadow);
+  }
+  .summaryCard > span, .summaryCard > small { color: #526f8c; }
+  .summaryCard > strong, .dueAmount > strong, .feeGrid strong { font-variant-numeric: tabular-nums; }
+  .dueSummary {
+    background: radial-gradient(ellipse at 100% 0%, rgba(222,101,122,.16), transparent 70%), linear-gradient(145deg, #fff7f8, rgba(245,205,215,.62));
+    border-color: rgba(230,177,188,.75);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 7px 20px rgba(172,62,83,.08);
+  }
+  .dueSummary > span, .dueSummary > strong, .dueAmount > strong { color: #a7354b; }
+  .dueSummary > small, .dueAmount > small { color: #945361; }
+  .searchBox, .feeGrid {
+    background: linear-gradient(180deg, rgba(207,225,244,.46), rgba(255,255,255,.7));
+    border-color: rgba(135,169,202,.32);
+    box-shadow: inset 0 2px 5px rgba(30,65,100,.05), 0 1px 0 rgba(255,255,255,.85);
+  }
+  .searchBox:focus-within {
+    border-color: #7fb1ef;
+    box-shadow: 0 0 0 3px rgba(23,104,212,.12), inset 0 1px 4px rgba(30,65,100,.045);
+  }
+  .searchBox input::placeholder { color: #647d97; }
+  .resultCount, .person small, .courseInfo small, .feeGrid small, .state p { color: #526f8c; }
+  .tableWrap {
+    border-color: rgba(255,255,255,.88);
+    background: rgba(255,255,255,.32);
+    box-shadow: var(--alert-shadow);
+    scrollbar-width: thin;
+    scrollbar-color: #a9bfd7 transparent;
+  }
+  .table thead { background: linear-gradient(180deg, rgba(229,240,253,.94), rgba(196,219,245,.65)); }
+  .table th { color: #456581; border-bottom-color: rgba(145,175,205,.24); }
+  .table td { border-bottom-color: rgba(145,175,205,.19); }
+  .table tbody tr:nth-child(even) { background: rgba(255,255,255,.25); }
+  .table tbody tr:hover { background: rgba(207,228,250,.58); }
+  .avatar {
+    background: linear-gradient(145deg, #f2f8ff, #c7dff8);
+    box-shadow: inset 0 1px 0 #fff, 0 3px 10px rgba(25,65,105,.08);
+  }
+  .pendingStatus {
+    background: linear-gradient(145deg, #fff9ed, #f3dfb6);
+    color: #91601b;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.9);
+  }
+  .enrollmentStatus {
+    background: linear-gradient(145deg, #f5f9ff, #d2e3f8);
+    color: #41668e;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.9);
+  }
+  .dueCardHeader { border-bottom-color: rgba(145,175,205,.24); }
+  .emptyIcon {
+    background: linear-gradient(145deg, #f2fcf6, #c7e9d6);
+    color: #16764f;
+    box-shadow: inset 0 1px 0 #fff, 0 5px 15px rgba(25,110,74,.1);
+  }
+  .errorState {
+    background: linear-gradient(145deg, #fff8f9, #f5dce2);
+    border-color: rgba(224,164,176,.65);
+    color: #a7354b;
+    box-shadow: inset 0 1px 0 #fff;
+  }
+  .primaryButton {
+    background: linear-gradient(180deg, rgba(255,255,255,.18), transparent 60%), linear-gradient(135deg, #2378dc, #1755ae);
+    border-color: #1755ae;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 5px 14px rgba(23,85,174,.19);
+  }
+  .primaryButton:hover {
+    background: linear-gradient(135deg, #216fc9, #12458f);
+    border-color: #12458f;
+  }
+  .secondaryButton:hover {
+    background: linear-gradient(145deg, #fff, #c7dff8);
+    border-color: rgba(145,181,221,.65);
+  }
+}

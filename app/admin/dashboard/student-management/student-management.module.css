@@ -1,0 +1,1334 @@
+
+/* =========================================
+   STUDENT MANAGEMENT
+   BASE STYLES
+========================================= */
+
+.page,
+.page * {
+  box-sizing: border-box;
+}
+
+.page {
+  min-height: 100vh;
+  width: 100%;
+  min-width: 0;
+  background: #f5f8fc;
+  color: #183455;
+  font-family: Arial, "Hind Siliguri", sans-serif;
+  padding: 35px 22px 70px;
+  overflow-x: clip;
+}
+
+.container {
+  width: 100%;
+  max-width: 1330px;
+  min-width: 0;
+  margin: 0 auto;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  padding: 15px 0 30px;
+}
+
+.header > div:first-child {
+  min-width: 0;
+}
+
+.header h1 {
+  font-size: clamp(27px, 3vw, 39px);
+  line-height: 1.2;
+  letter-spacing: -0.8px;
+  color: #15385f;
+  margin: 7px 0 10px;
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1.8px;
+  color: #e77c21;
+  margin: 0;
+}
+
+.subtitle {
+  color: #708298;
+  line-height: 1.7;
+  font-size: 14px;
+  margin: 0;
+}
+
+.headerActions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #e0e8f2;
+  border-radius: 16px;
+  padding: 27px;
+  min-width: 0;
+  box-shadow: 0 8px 28px rgba(21, 52, 88, 0.045);
+}
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.sectionHeader h2 {
+  font-size: 22px;
+  margin: 6px 0 0;
+}
+
+.sectionHeader h3 {
+  margin: 0;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.primaryButton,
+.secondaryButton,
+.viewButton {
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+  font-family: inherit;
+}
+
+.primaryButton {
+  background: #1763a8;
+  border: 1px solid #1763a8;
+  color: #fff;
+  padding: 12px 19px;
+}
+
+.primaryButton:hover {
+  background: #124f89;
+}
+
+.secondaryButton {
+  background: #fff;
+  border: 1px solid #d9e3ef;
+  color: #294e76;
+  padding: 11px 16px;
+}
+
+.secondaryButton:hover {
+  background: #eff6ff;
+}
+
+.viewButton {
+  border: 1px solid #bad5ef;
+  color: #165998;
+  background: #edf6ff;
+  padding: 9px 13px;
+  white-space: nowrap;
+}
+
+.viewButton:hover {
+  background: #dceeff;
+}
+
+.primaryButton:disabled,
+.secondaryButton:disabled,
+.viewButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   SEARCH AREA
+========================================= */
+
+.searchRow {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.searchRow .field {
+  flex: 1;
+  max-width: 520px;
+}
+
+.recordCount {
+  color: #69829b;
+  font-size: 13px;
+  font-weight: 700;
+  padding-bottom: 13px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  gap: 8px;
+  color: #365271;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  background: #fcfdff;
+  color: #193b60;
+  border: 1px solid #d9e4ef;
+  padding: 11px 13px;
+  border-radius: 9px;
+  outline: none;
+  font-size: 13px;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: #3a83c8;
+  box-shadow: 0 0 0 3px rgba(58, 131, 200, 0.12);
+}
+
+.field input[readonly] {
+  background: #f5f8fc;
+  color: #4c647f;
+}
+
+.field input[type="file"] {
+  padding: 10px;
+  height: auto;
+}
+
+/* =========================================
+   STUDENT DIRECTORY TABLE
+========================================= */
+
+.tableScroll {
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  border: 1px solid #e4ecf4;
+  border-radius: 11px;
+}
+
+.table {
+  width: 100%;
+  min-width: 830px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.table thead {
+  background: #f2f7fc;
+}
+
+.table th {
+  padding: 15px 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 11px;
+  color: #6b7e93;
+  font-weight: 850;
+  white-space: nowrap;
+}
+
+.table td {
+  border-top: 1px solid #eaf0f5;
+  padding: 16px 14px;
+  font-size: 12px;
+  color: #334c6c;
+  vertical-align: middle;
+}
+
+.table td strong {
+  color: #193a60;
+}
+
+.subline {
+  display: block;
+  margin-top: 6px;
+  color: #8798a9;
+  font-size: 11px;
+}
+
+.studentId {
+  color: #2067a8;
+  font-family: Consolas, monospace;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.activeBadge,
+.inactiveBadge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 7px;
+  padding: 7px 10px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.activeBadge {
+  background: #e5f7eb;
+  color: #237a48;
+}
+
+.inactiveBadge {
+  background: #fff0f0;
+  color: #aa4750;
+}
+
+.empty {
+  text-align: center;
+  padding: 35px !important;
+  color: #8293a7 !important;
+}
+
+/* =========================================
+   PAGINATION
+========================================= */
+
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding-top: 21px;
+  font-size: 12px;
+  color: #667b93;
+}
+
+.pagination > div {
+  display: flex;
+  gap: 8px;
+}
+
+.pagination button,
+.itemActions button {
+  background: #fff;
+  border: 1px solid #dbe5ef;
+  color: #29537c;
+  border-radius: 8px;
+  padding: 9px 13px;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.pagination button:hover,
+.itemActions button:hover {
+  background: #eff6ff;
+}
+
+.pagination button:disabled,
+.itemActions button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   PROFILE MODAL
+========================================= */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: rgba(10, 26, 46, 0.7);
+}
+
+.modal {
+  width: min(960px, 100%);
+  max-height: 94vh;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 17px;
+  overflow: hidden;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.25);
+}
+
+.modalHeader {
+  flex-shrink: 0;
+  padding: 23px 27px;
+  border-bottom: 1px solid #e7edf3;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.modalHeader h2 {
+  font-size: 24px;
+  color: #163b61;
+  margin: 8px 0;
+}
+
+.closeButton {
+  border: 0;
+  background: #edf2f8;
+  color: #335a7e;
+  width: 37px;
+  height: 37px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 24px;
+}
+
+.profileTabs {
+  flex-shrink: 0;
+  display: flex;
+  gap: 5px;
+  padding: 0 23px;
+  border-bottom: 1px solid #e6edf4;
+  overflow-x: auto;
+}
+
+.profileTabs button {
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: #71839a;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 17px 16px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.profileTabs button.selectedTab {
+  color: #1b63a2;
+  border-color: #ef8a2c;
+}
+
+.modalBody {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0;
+  padding: 25px 27px 35px;
+}
+
+.modalBody h3 {
+  margin: 5px 0 18px;
+  color: #1b3d63;
+  font-size: 17px;
+}
+
+/* =========================================
+   OVERVIEW
+========================================= */
+
+.infoGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 27px;
+}
+
+.infoItem {
+  min-width: 0;
+  background: #f7fafd;
+  border: 1px solid #e8eef5;
+  padding: 15px;
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+
+.infoItem small {
+  display: block;
+  color: #8494a5;
+  margin-bottom: 8px;
+  font-size: 11px;
+}
+
+.infoItem strong {
+  color: #244667;
+  font-size: 13px;
+}
+
+.notice {
+  background: #f2f7fd;
+  border-left: 3px solid #5a91c4;
+  padding: 14px 16px;
+  color: #58718d;
+  font-size: 12px;
+  line-height: 1.7;
+  margin-top: 20px;
+  border-radius: 5px;
+}
+
+/* =========================================
+   PERSONAL INFORMATION
+========================================= */
+
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 20px;
+  row-gap: 18px;
+  width: 100%;
+}
+
+.formActions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 11px;
+  flex-wrap: wrap;
+  margin-top: 23px;
+}
+
+/* =========================================
+   EDUCATION & DOCUMENTS
+========================================= */
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 23px;
+}
+
+.listItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  padding: 17px;
+  border: 1px solid #e4eaf2;
+  border-radius: 11px;
+  background: #fcfdff;
+}
+
+.listItem > div:first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.listItem strong {
+  font-size: 13px;
+  color: #213f63;
+}
+
+.listItem small {
+  display: block;
+  margin-top: 7px;
+  color: #7c8da1;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.itemActions {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.itemActions .dangerButton {
+  border-color: #f0ced2;
+  color: #a43d47;
+  background: #fff4f5;
+}
+
+.statusTag {
+  background: #eaf5ff;
+  color: #245e9c;
+  padding: 7px 10px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.editor {
+  border-top: 1px solid #e3eaf2;
+  padding-top: 23px;
+  margin-top: 25px;
+}
+
+.muted {
+  color: #8594a5;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   ACTIVITY TIMELINE
+========================================= */
+
+.timeline {
+  border-left: 2px solid #d6e6f6;
+  margin-left: 9px;
+  padding-left: 20px;
+}
+
+.timelineItem {
+  position: relative;
+  margin-bottom: 28px;
+}
+
+.timelineDot {
+  position: absolute;
+  left: -27px;
+  top: 3px;
+  width: 12px;
+  height: 12px;
+  background: #ed8932;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #d6e6f6;
+}
+
+.timelineItem strong {
+  font-size: 13px;
+  color: #1b3f67;
+}
+
+.timelineItem p {
+  color: #57718b;
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 7px 0;
+}
+
+.timelineItem small {
+  color: #8596a7;
+  font-size: 11px;
+}
+
+/* =========================================
+   MESSAGES / ACCESS
+========================================= */
+
+.success,
+.error {
+  padding: 13px 16px;
+  border-radius: 9px;
+  margin: 12px 0 17px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.success {
+  color: #176939;
+  background: #eaf8ef;
+  border: 1px solid #bfdfca;
+}
+
+.error {
+  color: #a33843;
+  background: #fff0f1;
+  border: 1px solid #efc7cc;
+}
+
+.center {
+  display: grid;
+  min-height: 90vh;
+  place-items: center;
+  padding: 25px;
+  background: #f5f8fc;
+  color: #46607e;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+  .page {
+    padding: 26px 17px 55px;
+  }
+
+  .header {
+    align-items: flex-start;
+  }
+
+  .card {
+    padding: 22px;
+  }
+
+  .modal {
+    max-height: 96vh;
+  }
+
+  .modalHeader,
+  .modalBody {
+    padding-left: 21px;
+    padding-right: 21px;
+  }
+
+  .formGrid {
+    column-gap: 15px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .page {
+    padding: 18px 12px 40px;
+  }
+
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding-bottom: 20px;
+  }
+
+  .header h1 {
+    font-size: 28px;
+  }
+
+  .headerActions {
+    width: 100%;
+  }
+
+  .headerActions button {
+    flex: 1;
+  }
+
+  .card {
+    padding: 17px 13px;
+    border-radius: 12px;
+  }
+
+  .sectionHeader {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  .sectionHeader h2 {
+    font-size: 20px;
+  }
+
+  .searchRow {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .searchRow .field {
+    max-width: none;
+  }
+
+  .recordCount {
+    padding: 0;
+  }
+
+  .pagination {
+    flex-wrap: wrap;
+  }
+
+  .overlay {
+    padding: 7px;
+  }
+
+  .modal {
+    max-height: 98vh;
+    border-radius: 11px;
+  }
+
+  .modalHeader {
+    padding: 17px 15px;
+  }
+
+  .modalHeader h2 {
+    font-size: 20px;
+  }
+
+  .profileTabs {
+    padding: 0 8px;
+  }
+
+  .profileTabs button {
+    font-size: 11px;
+    padding: 14px 12px;
+  }
+
+  .modalBody {
+    padding: 18px 14px 28px;
+  }
+
+  .infoGrid,
+  .formGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 13px;
+  }
+
+  .listItem {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .itemActions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .formActions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .formActions button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 360px) {
+  .page {
+    padding: 12px 8px 30px;
+  }
+
+  .card {
+    padding: 14px 11px;
+  }
+
+  .header h1 {
+    font-size: 24px;
+  }
+}
+
+
+
+/* =========================================
+   STUDENT LIFECYCLE MANAGEMENT
+========================================= */
+
+.lifecycle {
+  width: 100%;
+  min-width: 0;
+  color: #183455;
+}
+
+.lifecycle .sectionHeader h3 {
+  margin-top: 7px;
+  margin-bottom: 0;
+  font-size: 20px;
+}
+
+.lifecycleCareer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 23px;
+  margin-bottom: 20px;
+  background: linear-gradient(
+    115deg,
+    #12385f,
+    #1763a8
+  );
+  border-radius: 13px;
+  color: #fff;
+}
+
+.lifecycleCareer small {
+  color: #c9e0f5;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+}
+
+.lifecycleCareer strong {
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.lifecycleTabs {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  overflow-x: auto;
+  padding: 6px;
+  margin-bottom: 25px;
+  border: 1px solid #e0e9f2;
+  background: #f3f7fc;
+  border-radius: 11px;
+}
+
+.lifecycleTabs button {
+  flex-shrink: 0;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  padding: 11px 13px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 750;
+  white-space: nowrap;
+  color: #5d7690;
+  cursor: pointer;
+}
+
+.lifecycleTabs button:hover {
+  background: #e5eef8;
+}
+
+.lifecycleTabs button.lifecycleSelectedTab {
+  background: #1763a8;
+  border-color: #1763a8;
+  color: #fff;
+}
+
+.lifecycleGrid {
+  display: grid;
+  grid-template-columns: repeat(
+    3,
+    minmax(0, 1fr)
+  );
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.lifecycleMetric {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+  border: 1px solid #e0e9f2;
+  background: #f7fafd;
+  border-radius: 11px;
+  min-width: 0;
+}
+
+.lifecycleMetric small {
+  color: #73879d;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.lifecycleMetric strong {
+  color: #174e85;
+  font-size: 27px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.lifecycleCard {
+  min-width: 0;
+  background: #fff;
+  padding: 20px;
+  border: 1px solid #e1e9f2;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+
+.lifecycleCardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.lifecycleCardHeader > div:first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.lifecycleCardHeader h4 {
+  font-size: 15px;
+  font-weight: 800;
+  color: #1c4169;
+  margin: 0 0 6px;
+}
+
+.lifecycleCardHeader strong {
+  font-size: 13px;
+  color: #234b74;
+}
+
+.lifecycleCardHeader small {
+  display: block;
+  color: #788da3;
+  font-size: 12px;
+  line-height: 1.6;
+  margin-top: 5px;
+}
+
+.lifecycleDetails {
+  display: grid;
+  grid-template-columns: repeat(
+    2,
+    minmax(0, 1fr)
+  );
+  gap: 10px 16px;
+  padding: 14px;
+  background: #f5f8fc;
+  border-radius: 9px;
+}
+
+.lifecycleDetails span {
+  font-size: 12px;
+  line-height: 1.6;
+  color: #486581;
+  overflow-wrap: anywhere;
+}
+
+.lifecycleSubcard {
+  margin-top: 13px;
+  padding: 15px;
+  background: #fcfdff;
+  border: 1px solid #e5edf5;
+  border-left: 3px solid #5b91c4;
+  border-radius: 8px;
+}
+
+.lifecycleSubheading {
+  font-size: 13px;
+  font-weight: 800;
+  color: #244c76;
+  margin: 21px 0 12px;
+}
+
+.lifecycleNumber {
+  color: #1763a8;
+  font-family: Consolas, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  margin: 10px 0 15px;
+}
+
+.lifecycleEmpty {
+  padding: 24px 16px;
+  background: #f7fafd;
+  border: 1px dashed #d7e3ef;
+  border-radius: 9px;
+  text-align: center;
+  color: #788da3;
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 10px 0 20px;
+}
+
+.lifecycleCard p {
+  overflow-wrap: anywhere;
+}
+
+.lifecycleCard .muted {
+  margin: 12px 0 0;
+}
+
+/* =========================================
+   LIFECYCLE RESPONSIVE
+========================================= */
+
+@media (max-width: 700px) {
+  .lifecycleGrid {
+    grid-template-columns: repeat(
+      2,
+      minmax(0, 1fr)
+    );
+  }
+
+  .lifecycleCareer {
+    padding: 18px;
+  }
+
+  .lifecycleCareer strong {
+    font-size: 19px;
+  }
+}
+
+@media (max-width: 480px) {
+  .lifecycleCard {
+    padding: 14px;
+  }
+
+  .lifecycleMetric {
+    padding: 14px;
+  }
+
+  .lifecycleMetric strong {
+    font-size: 23px;
+  }
+
+  .lifecycleDetails {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 12px;
+  }
+
+  .lifecycleTabs button {
+    padding: 10px 11px;
+    font-size: 11px;
+  }
+
+  .lifecycleSubcard {
+    padding: 12px;
+  }
+
+  .lifecycleCareer strong {
+    font-size: 17px;
+  }
+}
+
+
+/* =========================================
+   PREMIUM SMOKED GLASS — VISUAL LAYER
+   Existing geometry and responsive rules retained
+========================================= */
+
+.page,
+.center {
+  background:
+    radial-gradient(ellipse at 88% 6%, rgba(126, 178, 235, .32), transparent 48%),
+    radial-gradient(ellipse at 5% 48%, rgba(162, 194, 231, .30), transparent 55%),
+    linear-gradient(135deg, #eaf1f9, #dce8f6 55%, #f5f8fc);
+}
+
+.card {
+  background: linear-gradient(145deg, rgba(255,255,255,.62), rgba(235,244,255,.38));
+  border-color: rgba(255,255,255,.86);
+  box-shadow: inset 0 1px 2px rgba(255,255,255,.95),
+              inset 0 -1px 0 rgba(92,135,184,.10),
+              0 12px 32px rgba(21,52,88,.10);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.header h1, .sectionHeader h2 {
+  text-shadow: 0 1px 0 rgba(255,255,255,.65);
+}
+
+.subtitle, .recordCount, .subline, .muted,
+.infoItem small, .listItem small, .timelineItem small {
+  color: #526b85;
+}
+
+.primaryButton,
+.lifecycleTabs button.lifecycleSelectedTab {
+  background: linear-gradient(150deg, #3483c5, #1763a8 52%, #124f89);
+  border-color: rgba(126,190,244,.75);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.36),
+              inset 0 -2px 4px rgba(10,49,91,.19),
+              0 4px 12px rgba(23,99,168,.21);
+}
+
+.primaryButton:hover:not(:disabled),
+.lifecycleTabs button.lifecycleSelectedTab:hover {
+  background: linear-gradient(150deg, #4292d3, #1763a8 65%, #124f89);
+}
+
+.secondaryButton,
+.viewButton,
+.pagination button,
+.itemActions button,
+.closeButton {
+  background: linear-gradient(150deg, rgba(255,255,255,.85), rgba(220,235,251,.58));
+  border-color: rgba(136,170,208,.45);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.95),
+              0 3px 8px rgba(28,65,108,.07);
+}
+
+.secondaryButton:hover:not(:disabled),
+.viewButton:hover:not(:disabled),
+.pagination button:hover:not(:disabled),
+.itemActions button:hover:not(:disabled),
+.closeButton:hover:not(:disabled) {
+  background: linear-gradient(145deg, #fff, #dceeff);
+}
+
+.itemActions .dangerButton {
+  background: linear-gradient(145deg, #fff8f8, #ffe9ed);
+  border-color: #f0ced2;
+  color: #a43d47;
+}
+
+.itemActions .dangerButton:hover:not(:disabled) {
+  background: #ffe4e8;
+}
+
+.field input,
+.field select,
+.field textarea {
+  background: rgba(255,255,255,.57);
+  border-color: rgba(128,158,192,.42);
+  box-shadow: inset 0 2px 5px rgba(29,65,107,.055),
+              0 1px 0 rgba(255,255,255,.8);
+  transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: #62768d;
+}
+
+.field select option {
+  background: #f5f8fc;
+  color: #193b60;
+}
+
+.field input[readonly] {
+  background: rgba(218,230,244,.55);
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  background: rgba(255,255,255,.83);
+  border-color: #3a83c8;
+  box-shadow: 0 0 0 3px rgba(58,131,200,.16);
+}
+
+.tableScroll {
+  background: rgba(255,255,255,.24);
+  border-color: rgba(126,158,192,.32);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.8);
+}
+
+.table thead {
+  background: linear-gradient(140deg, rgba(222,235,250,.94), rgba(201,221,244,.66));
+}
+
+.table th {
+  color: #496580;
+}
+
+.table td {
+  border-top-color: rgba(135,163,194,.22);
+}
+
+.table tbody tr:nth-child(even) {
+  background: rgba(223,235,249,.27);
+}
+
+.table tbody tr:hover {
+  background: rgba(197,221,249,.42);
+}
+
+.activeBadge,
+.inactiveBadge,
+.statusTag {
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9),
+              0 2px 5px rgba(25,60,95,.06);
+}
+
+.activeBadge {
+  background: linear-gradient(140deg, #eefbf2, #d6efdf);
+}
+
+.inactiveBadge {
+  background: linear-gradient(140deg, #fff5f5, #fbe1e4);
+}
+
+.overlay {
+  background: rgba(10,26,46,.62);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+}
+
+.modal {
+  background: linear-gradient(145deg, #f1f6fc, #dce8f5);
+  border: 1px solid rgba(255,255,255,.88);
+  box-shadow: inset 0 1px 1px #fff, 0 30px 90px rgba(7,30,56,.32);
+}
+
+.modalHeader {
+  background: linear-gradient(120deg, rgba(255,255,255,.67), rgba(205,226,249,.56));
+  border-bottom-color: rgba(125,159,196,.28);
+}
+
+.profileTabs {
+  background: rgba(255,255,255,.34);
+  border-bottom-color: rgba(125,159,196,.28);
+}
+
+.profileTabs button:hover {
+  background: rgba(255,255,255,.5);
+}
+
+.profileTabs button.selectedTab {
+  background: linear-gradient(180deg, rgba(255,255,255,.8), rgba(215,232,250,.42));
+  border-bottom-color: #ef8a2c;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9);
+}
+
+.infoItem,
+.listItem,
+.lifecycleCard,
+.lifecycleMetric,
+.lifecycleSubcard {
+  background: linear-gradient(145deg, rgba(255,255,255,.76), rgba(224,237,252,.43));
+  border-color: rgba(139,171,205,.30);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9),
+              0 4px 12px rgba(21,52,88,.055);
+}
+
+.lifecycleSubcard {
+  border-left-color: #5b91c4;
+}
+
+.notice,
+.lifecycleDetails,
+.lifecycleTabs,
+.lifecycleEmpty {
+  background: rgba(215,230,248,.48);
+  box-shadow: inset 0 1px 2px rgba(33,77,126,.06);
+}
+
+.lifecycleCareer {
+  background:
+    radial-gradient(ellipse at 85% 0%, rgba(117,181,239,.34), transparent 58%),
+    linear-gradient(120deg, #12385f, #1763a8);
+  box-shadow: inset 0 0 0 1px rgba(194,224,255,.37),
+              inset 0 1px 3px rgba(255,255,255,.3),
+              0 8px 20px rgba(18,56,95,.19);
+}
+
+.lifecycleTabs button:hover {
+  background: rgba(255,255,255,.72);
+}
+
+.success, .error {
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.8);
+}
+
+.page button:focus-visible,
+.center button:focus-visible {
+  outline: 2px solid #1763a8;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page *, .page *::before, .page *::after {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
