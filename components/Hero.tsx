@@ -11,7 +11,7 @@ import { heroAnimation } from "@/animations/heroAnimations";
 
 const heroSlides = [
   {
-    image: "/images/hero-slide-2-new.webp",
+    image: "/images/hero-slide-2-new.jpg",
 
     eyebrow: "5+ YEARS BUILDING THE NEXT GENERATION OF",
     eyebrowHighlight: "TRAVEL PROFESSIONALS",
@@ -43,7 +43,7 @@ const heroSlides = [
   },
 
   {
-    image: "/images/hero-slide-3-new.webp",
+    image: "/images/hero-slide-3-new.jpg",
 
     eyebrow: "FROM CLASSROM CONCEPTS TO ",
     eyebrowHighlight: "REAL TIME OPERATIONS",
@@ -75,7 +75,7 @@ const heroSlides = [
   },
 
   {
-    image: "/images/hero-slide-4-new.webp",
+    image: "/images/hero-slide-4-new.jpg",
 
     eyebrow: "EXPLORE THE SKILLS BEHIND THE GLOBAL",
     eyebrowHighlight: "TRAVEL BUSINESS",
@@ -107,7 +107,7 @@ const heroSlides = [
   },
 
   {
-    image: "/images/hero-slide-5-new.webp",
+    image: "/images/hero-slide-5-new.jpg",
 
     eyebrow: "EXPLORE CAREER PATHS",
     eyebrowHighlight: "DISCOVER BUSINESS OPPORTUNITIES",
